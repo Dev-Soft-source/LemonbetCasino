@@ -13,14 +13,14 @@ const categories = [
     subtitle: "Casino",
     image:
       "https://res.cloudinary.com/dlqirm28c/image/upload/a_hflip/v1768840990/depositphotos_286654732-stock-photo-gambling-theme-roulette-wheel-poker-removebg-preview_sokhgx.png",
-    assetClass: "right-[-5%] top-[0%]   w-[150%] rotate-12",
+    assetClass: "right-[-5%] top-[0%] bottom-[50%]   w-[120%] rotate-12",
   },
   {
     title: "Slot",
     subtitle: "Games",
     image:
       "https://res.cloudinary.com/dlqirm28c/image/upload/v1768840894/casino-gambling-concept-slot-machine-chips-and-dices-with-neon-lights-3d-illustration-removebg-preview_nqgdht.png",
-    assetClass: "right-[-30%] bottom-[0%] w-[160%] ",
+    assetClass: "right-[-30%] bottom-[0%] w-[150%] ",
   },
   {
     title: "Fast",
@@ -54,10 +54,10 @@ const GameCategories = () => {
             <div className="relative z-10 h-full flex p-6">
               {/* Text Side */}
               <div className="w-1/2 flex flex-col justify-center">
-                <h3 className="text-3xl font-black text-[#7bff00]  leading-none tracking-tighter uppercase">
+                <h3 className="text-4xl font-black text-[#7bff00]  leading-none tracking-tighter ">
                   {category.title}
                 </h3>
-                <p className="text-3xl font-black text-white  leading-none tracking-tighter uppercase">
+                <p className="text-4xl font-black text-white  leading-none tracking-tighter ">
                   {category.subtitle}
                 </p>
               </div>
