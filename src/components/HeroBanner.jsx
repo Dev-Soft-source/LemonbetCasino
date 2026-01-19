@@ -120,9 +120,9 @@ const HeroBanner = () => {
   const nextSlideData = bannerSlides[nextSlide];
 
   return (
-    <div 
+    <div
       data-testid="hero-banner"
-      className="relative mt-16 h-[400px] overflow-hidden bg-gradient-to-r from-[#2a2a2d] to-[#1a1a1d]"
+      className="relative m-12 h-[400px] overflow-hidden bg-gradient-to-r from-[#2a2a2d] to-[#1a1a1d]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -130,37 +130,40 @@ const HeroBanner = () => {
       onTouchEnd={handleTouchEnd}
     >
       {/* Current Slide - Slides out to LEFT */}
-      <div 
+      <div
         className="absolute inset-0"
         style={{
-          transform: isAnimating ? 'translateX(-100%)' : 'translateX(0)',
-          transition: 'transform 0.8s ease-in-out',
-          opacity: 1
+          transform: isAnimating ? "translateX(-100%)" : "translateX(0)",
+          transition: "transform 0.8s ease-in-out",
+          opacity: 1,
         }}
       >
         {/* Background Image with Overlay */}
-        <div 
+        <div
           className="absolute inset-0 bg-cover bg-center opacity-30"
           style={{
-            backgroundImage: `url(${slide.image})`
+            backgroundImage: `url(${slide.image})`,
           }}
         />
-        
+
         {/* Content */}
         <div className="relative h-full flex items-center justify-between px-12">
           {/* Center Content */}
           <div className="flex-1 flex items-center justify-between px-20">
             {/* Text Content */}
             <div className="z-10 max-w-xl">
-              <p className="text-white text-lg mb-2 font-medium" style={{ fontFamily: 'Work Sans, sans-serif' }}>
+              <p
+                className="text-white text-lg mb-2 font-medium"
+                style={{ fontFamily: "Work Sans, sans-serif" }}
+              >
                 {slide.subtitle}
               </p>
-              <h1 
+              <h1
                 className="text-6xl font-black mb-6 text-[#7bff00]"
-                style={{ 
-                  fontFamily: 'Work Sans, sans-serif',
-                  textShadow: '2px 2px 4px rgba(0,0,0,0.5)',
-                  letterSpacing: '0.02em'
+                style={{
+                  fontFamily: "Work Sans, sans-serif",
+                  textShadow: "2px 2px 4px rgba(0,0,0,0.5)",
+                  letterSpacing: "0.02em",
                 }}
               >
                 {slide.title}
@@ -169,9 +172,10 @@ const HeroBanner = () => {
                 data-testid="banner-cta-button"
                 className="px-8 py-3 rounded-full text-black font-bold text-lg hover:scale-105"
                 style={{
-                  background: 'linear-gradient(135deg, #7bff00 0%, #c3ff00 100%)',
-                  transition: 'transform 0.3s',
-                  boxShadow: '0 4px 15px rgba(123, 255, 0, 0.3)'
+                  background:
+                    "linear-gradient(135deg, #7bff00 0%, #c3ff00 100%)",
+                  transition: "transform 0.3s",
+                  boxShadow: "0 4px 15px rgba(123, 255, 0, 0.3)",
                 }}
               >
                 {slide.buttonText}
@@ -182,7 +186,7 @@ const HeroBanner = () => {
             <div className="z-10 flex items-center gap-8">
               {/* Decorative Lemon */}
               <div className="text-8xl opacity-80">🍋</div>
-              
+
               {/* League Icons */}
               <div className="flex flex-col gap-4">
                 {slide.leagues.map((league, index) => (
@@ -201,37 +205,40 @@ const HeroBanner = () => {
 
       {/* Next Slide - Slides in from RIGHT */}
       {isAnimating && (
-        <div 
+        <div
           className="absolute inset-0"
           style={{
-            transform: 'translateX(0)',
-            transition: 'transform 0.8s ease-in-out',
-            opacity: 1
+            transform: "translateX(0)",
+            transition: "transform 0.8s ease-in-out",
+            opacity: 1,
           }}
         >
           {/* Background Image with Overlay */}
-          <div 
+          <div
             className="absolute inset-0 bg-cover bg-center opacity-30"
             style={{
-              backgroundImage: `url(${nextSlideData.image})`
+              backgroundImage: `url(${nextSlideData.image})`,
             }}
           />
-          
+
           {/* Content */}
           <div className="relative h-full flex items-center justify-between px-12">
             {/* Center Content */}
             <div className="flex-1 flex items-center justify-between px-20">
               {/* Text Content */}
               <div className="z-10 max-w-xl">
-                <p className="text-white text-lg mb-2 font-medium" style={{ fontFamily: 'Work Sans, sans-serif' }}>
+                <p
+                  className="text-white text-lg mb-2 font-medium"
+                  style={{ fontFamily: "Work Sans, sans-serif" }}
+                >
                   {nextSlideData.subtitle}
                 </p>
-                <h1 
+                <h1
                   className="text-6xl font-black mb-6 text-[#7bff00]"
-                  style={{ 
-                    fontFamily: 'Work Sans, sans-serif',
-                    textShadow: '2px 2px 4px rgba(0,0,0,0.5)',
-                    letterSpacing: '0.02em'
+                  style={{
+                    fontFamily: "Work Sans, sans-serif",
+                    textShadow: "2px 2px 4px rgba(0,0,0,0.5)",
+                    letterSpacing: "0.02em",
                   }}
                 >
                   {nextSlideData.title}
@@ -239,9 +246,10 @@ const HeroBanner = () => {
                 <button
                   className="px-8 py-3 rounded-full text-black font-bold text-lg hover:scale-105"
                   style={{
-                    background: 'linear-gradient(135deg, #7bff00 0%, #c3ff00 100%)',
-                    transition: 'transform 0.3s',
-                    boxShadow: '0 4px 15px rgba(123, 255, 0, 0.3)'
+                    background:
+                      "linear-gradient(135deg, #7bff00 0%, #c3ff00 100%)",
+                    transition: "transform 0.3s",
+                    boxShadow: "0 4px 15px rgba(123, 255, 0, 0.3)",
                   }}
                 >
                   {nextSlideData.buttonText}
@@ -252,7 +260,7 @@ const HeroBanner = () => {
               <div className="z-10 flex items-center gap-8">
                 {/* Decorative Lemon */}
                 <div className="text-8xl opacity-80">🍋</div>
-                
+
                 {/* League Icons */}
                 <div className="flex flex-col gap-4">
                   {nextSlideData.leagues.map((league, index) => (
@@ -275,7 +283,7 @@ const HeroBanner = () => {
         data-testid="banner-prev-button"
         onClick={handlePrev}
         className="absolute left-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/50 hover:bg-[#7bff00] text-white hover:text-black backdrop-blur-sm"
-        style={{ transition: 'background-color 0.3s, color 0.3s' }}
+        style={{ transition: "background-color 0.3s, color 0.3s" }}
       >
         <ChevronLeft className="w-6 h-6" />
       </button>
@@ -285,7 +293,7 @@ const HeroBanner = () => {
         data-testid="banner-next-button"
         onClick={handleNext}
         className="absolute right-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/50 hover:bg-[#7bff00] text-white hover:text-black backdrop-blur-sm"
-        style={{ transition: 'background-color 0.3s, color 0.3s' }}
+        style={{ transition: "background-color 0.3s, color 0.3s" }}
       >
         <ChevronRight className="w-6 h-6" />
       </button>
@@ -310,14 +318,14 @@ const HeroBanner = () => {
             className={`w-2 h-2 rounded-full ${
               index === currentSlide ? "bg-[#7bff00] w-8" : "bg-white/30"
             }`}
-            style={{ transition: 'all 0.3s' }}
+            style={{ transition: "all 0.3s" }}
           />
         ))}
       </div>
 
       {/* Pause Indicator */}
       {isPaused && (
-        <div 
+        <div
           data-testid="banner-paused-indicator"
           className="absolute top-6 right-6 z-20 px-3 py-1 bg-black/70 backdrop-blur-sm rounded-full text-white text-xs font-semibold flex items-center gap-2"
         >

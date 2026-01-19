@@ -7,19 +7,21 @@ export const Layout = ({children}) => {
     <div className="min-h-screen bg-[#141414] flex flex-col">
       {/* HEADER */}
       <Header />
-      <Sidebar />
-      <sidebar />
-      {/* CONTENT AREA WITH TOP NAV + PADDING FOR FIXED BOTTOM BAR */}
-      <div className="mt-[80px] flex-1">
-        <div>{children}</div>
+
+      <div className="flex flex-1">
+        {/* SIDEBAR */}
+        <Sidebar />
+
+        {/* CONTENT AREA */}
+        <div className="flex-1 w-[80vw] ml-16 mt-[80px] px-4">{children}</div>
       </div>
+
       {/* FOOTER */}
       <Footer />
 
       {/* ────────────────────────────────────────────── */}
       {/* BOTTOM MENU (MOBILE ONLY) */}
       {/* ────────────────────────────────────────────── */}
-
     </div>
   );
 };
