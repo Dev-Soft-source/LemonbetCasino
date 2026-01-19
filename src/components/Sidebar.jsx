@@ -3,6 +3,7 @@ import { Home, Trophy, Box, Rocket, Disc, Gamepad2, Gift, Zap } from "lucide-rea
 import { Link, useLocation } from "react-router-dom"; // Added useLocation
 import { PATHS } from "../features/navigation/paths";
 
+
 const Sidebar = () => {
   const [time, setTime] = useState(new Date());
   const location = useLocation();
@@ -12,7 +13,6 @@ const Sidebar = () => {
     return () => clearInterval(timer);
   }, []);
 
-  
   const navItems = [
     { icon: Home, label: "Home", path: PATHS.home },
     { icon: Trophy, label: "Sport", path: PATHS.sport },
@@ -22,7 +22,7 @@ const Sidebar = () => {
     { icon: Zap, label: "Fast Games", path:PATHS.games },
   ];
   return (
-    <aside className="fixed left-0 mt-16 top-0 h-[93vh] w-20 bg-[#15171e] flex flex-col items-center py-8 z-50">
+    <aside className="fixed left-0 mt-16 top-0 h-[93vh] w-24 bg-[#15171e] flex flex-col items-center py-8 z-50">
       <div className="flex flex-col gap-5">
         {navItems.map((item, index) => {
 

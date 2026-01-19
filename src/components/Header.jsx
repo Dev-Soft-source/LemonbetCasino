@@ -3,14 +3,14 @@ import { Bell, Mail } from "lucide-react";
 
 const Header = () => {
   return (
-    <header className="fixed top-0 w-screen right-0 z-40 bg-[#15171e] h-16 flex items-center justify-between px-6  ">
+    <header className="fixed top-0 w-screen right-0 z-40 bg-[#15171e] h-20 flex items-center justify-between px-6  ">
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-full flex items-center justify-center">
+          <div className="ml-5 w-8 h-8 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-full flex items-center justify-center">
             <span className="text-lg">🍋</span>
           </div>
           <span
-            className="text-2xl font-bold text-[#7bff00]"
+            className="text-2xl  font-bold text-[#7bff00]"
             style={{ fontFamily: "Work Sans, sans-serif" }}
           >
             Lemonbet
