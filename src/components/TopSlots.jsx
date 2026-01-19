@@ -87,7 +87,7 @@ const TopSlots = () => {
         </h2>
         <button
           data-testid="top-slots-show-all"
-          className="text-xs text-gray-400 hover:text-[#7bff00] font-bold px-4 py-2 bg-[#1a1c1e] rounded-md transition-all border border-transparent hover:border-[#7bff00]"
+          className="text-sm text-gray-400 border border-gray-400 px-4 py-2 rounded-md hover:bg-gray-800 font-semibold  bg-[#1a1c1e] "
         >
           SHOW ALL
         </button>
@@ -102,7 +102,7 @@ const TopSlots = () => {
           >
             {/* Game Card Container */}
             <div
-              className={`relative overflow-hidden rounded-2xl aspect-[3/4] ${game.bgColor} transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(123,255,0,0.3)] border border-white/5 group-hover:border-[#7bff00]/50`}
+              className={`relative overflow-hidden rounded-2xl aspect-[3/4] ${game.bgColor} transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(123,255,0,0.3)] border border-white/5 group-hover:blur-none group-hover:border-[#7bff00]/50`}
             >
               {/* Background Art / Image */}
               <div className="absolute inset-0 z-0">
