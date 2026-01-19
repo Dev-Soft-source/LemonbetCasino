@@ -17,15 +17,16 @@ const ProvidersSection = () => {
   return (
     <section
       data-testid="providers-section"
-      className="px-12 py-6 border-t border-[#3a3a3d] ml-8 bg-[#1B1C25] rounded-t-2xl"
+      className="px-12 py-6 border-t border-[#3a3a3d]  bg-[#1B1C25] rounded-t-2xl"
     >
       <div className="flex items-center justify-between mb-4">
         <h2
-          className="text-xl font-bold text-white"
+          className="text-3xl font-bold text-white"
           style={{ fontFamily: "Work Sans, sans-serif" }}
         >
           Providers
         </h2>
+
         <button
           data-testid="providers-show-all"
           className="text-sm text-gray-400 hover:text-[#7bff00] font-semibold"
@@ -44,6 +45,7 @@ const ProvidersSection = () => {
             style={{ transition: "border-color 0.3s" }}
           >
             <span className="text-2xl">{provider.logo}</span>
+
             <span className="text-sm font-medium text-white whitespace-nowrap">
               {provider.name}
             </span>
@@ -55,3 +57,5 @@ const ProvidersSection = () => {
 };
 
 export default ProvidersSection;
+
+

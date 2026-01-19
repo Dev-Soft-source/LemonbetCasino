@@ -33,7 +33,7 @@ const categories = [
 
 const GameCategories = () => {
   return (
-    <section data-testid="game-categories" className="px-12 py-8 ">
+    <section data-testid="game-categories" className=" py-8 ">
       <div className="grid grid-cols-4 gap-1">
         {categories.map((category, index) => (
           <div

@@ -13,11 +13,12 @@ export const Layout = ({children}) => {
         <Sidebar />
 
         {/* CONTENT AREA */}
-        <div className="flex-1 w-[78vw] ml-16 mt-[80px] px-4">{children}</div>
+        <div className="flex-1 w-[78vw] ml-16 mt-[80px] px-4">
+          <main className="max-w-[1600px] mx-auto pr-6 pl-12">{children}</main>
+          {/* FOOTER */}
+          <Footer />
+        </div>
       </div>
-
-      {/* FOOTER */}
-      <Footer />
 
       {/* ────────────────────────────────────────────── */}
       {/* BOTTOM MENU (MOBILE ONLY) */}
