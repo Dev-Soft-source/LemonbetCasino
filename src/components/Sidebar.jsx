@@ -22,10 +22,9 @@ const Sidebar = () => {
     { icon: Zap, label: "Fast Games", path:PATHS.games },
   ];
   return (
-    <aside className="fixed left-0 mt-16 top-0 h-[93vh] w-24 bg-[#15171e] flex flex-col items-center py-8 z-50">
+    <aside className="fixed left-0 mt-16 top-0 h-[93vh] w-24 bg-[#1B1C25] flex flex-col items-center py-8 z-50">
       <div className="flex flex-col gap-5">
         {navItems.map((item, index) => {
-
           const isActive = location.pathname === item.path;
 
           return (
@@ -44,8 +43,6 @@ const Sidebar = () => {
             </Link>
           );
         })}
-
-        
       </div>
 
       <div className="mt-auto flex flex-col items-center text-center px-2">

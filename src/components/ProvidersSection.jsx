@@ -15,18 +15,21 @@ const providers = [
 
 const ProvidersSection = () => {
   return (
-    <section 
+    <section
       data-testid="providers-section"
-      className="px-12 py-6 border-t border-[#3a3a3d]"
+      className="px-12 py-6 border-t border-[#3a3a3d] ml-8 bg-[#1B1C25] rounded-t-2xl"
     >
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold text-white" style={{ fontFamily: 'Work Sans, sans-serif' }}>
+        <h2
+          className="text-xl font-bold text-white"
+          style={{ fontFamily: "Work Sans, sans-serif" }}
+        >
           Providers
         </h2>
-        <button 
+        <button
           data-testid="providers-show-all"
           className="text-sm text-gray-400 hover:text-[#7bff00] font-semibold"
-          style={{ transition: 'color 0.3s' }}
+          style={{ transition: "color 0.3s" }}
         >
           SHOW ALL
         </button>
@@ -38,7 +41,7 @@ const ProvidersSection = () => {
             key={index}
             data-testid={`provider-${index}`}
             className="flex-shrink-0 px-6 py-3 bg-[#2a2a2d] border border-[#3a3a3d] rounded-lg hover:border-[#7bff00] cursor-pointer flex items-center gap-3"
-            style={{ transition: 'border-color 0.3s' }}
+            style={{ transition: "border-color 0.3s" }}
           >
             <span className="text-2xl">{provider.logo}</span>
             <span className="text-sm font-medium text-white whitespace-nowrap">
