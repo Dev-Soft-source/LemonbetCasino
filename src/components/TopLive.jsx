@@ -79,10 +79,10 @@ const TopLive = () => {
   return (
     <section
       data-testid="top-live-section"
-      className="px-12 py-8 ml-8 bg-[#1B1C25] rounded-b-2xl"
+      className="px-12 pt-4 pb-12 bg-[#1B1C25] rounded-b-2xl"
     >
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold text-white uppercase tracking-tight">
+        <h2 className="text-3xl font-bold text-white uppercase tracking-tight">
           Top Live
         </h2>
         <button

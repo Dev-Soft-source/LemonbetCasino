@@ -115,7 +115,7 @@ const HeroBanner = () => {
   return (
     <div
       data-testid="hero-banner"
-      className="relative m-12 h-[400px] overflow-hidden bg-[#111] rounded-2xl font-sans group"
+      className="relative mt-12 h-[400px] overflow-hidden bg-[#111] rounded-2xl font-sans group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
