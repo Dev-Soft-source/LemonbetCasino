@@ -4,9 +4,9 @@ const Footer = () => {
   const navLinks = ["Home", "Sport", "Casino", "Live Casino", "Crash Games", "Simple Page"];
 
   return (
-    <footer 
+    <footer
       data-testid="footer"
-      className="mt-12 px-12 py-8 border-t border-[#3a3a3d] bg-[#1a1a1d]"
+      className="mt-12 px-12 py-8 border-t border-[#3a3a3d]  bg-[#1B1C25] "
     >
       {/* Navigation Links */}
       <div className="flex items-center justify-center gap-8 mb-6">
@@ -14,9 +14,9 @@ const Footer = () => {
           <a
             key={index}
             href="#"
-            data-testid={`footer-link-${link.toLowerCase().replace(/\s+/g, '-')}`}
+            data-testid={`footer-link-${link.toLowerCase().replace(/\s+/g, "-")}`}
             className="text-sm text-gray-400 hover:text-[#7bff00] font-medium"
-            style={{ transition: 'color 0.3s' }}
+            style={{ transition: "color 0.3s" }}
           >
             {link}
           </a>
@@ -26,14 +26,15 @@ const Footer = () => {
       {/* Legal Text */}
       <div className="text-center text-xs text-gray-500 space-y-2 max-w-4xl mx-auto">
         <p>
-          Representation of this site is provided for persons 18+ only. Gambling may be harmful if not controlled. Please gamble responsibly and only bet what you can afford.
+          Representation of this site is provided for persons 18+ only. Gambling
+          may be harmful if not controlled. Please gamble responsibly and only
+          bet what you can afford.
         </p>
         <p>
-          This site is an opportunity to make a bet on the outcome of a sporting event.
+          This site is an opportunity to make a bet on the outcome of a sporting
+          event.
         </p>
-        <p className="mt-4">
-          All rights reserved and protected by law © 2025
-        </p>
+        <p className="mt-4">All rights reserved and protected by law © 2025</p>
       </div>
 
       {/* Responsibility Badge */}

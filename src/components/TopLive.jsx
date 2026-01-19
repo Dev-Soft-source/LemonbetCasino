@@ -77,7 +77,10 @@ const liveGames = [
 ];
 const TopLive = () => {
   return (
-    <section data-testid="top-live-section" className="px-12 py-8 bg-[#0f1113]">
+    <section
+      data-testid="top-live-section"
+      className="px-12 py-8 ml-8 bg-[#1B1C25] rounded-b-2xl"
+    >
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl font-bold text-white uppercase tracking-tight">
           Top Live

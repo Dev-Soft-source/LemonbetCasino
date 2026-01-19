@@ -33,13 +33,13 @@ const categories = [
 
 const GameCategories = () => {
   return (
-    <section data-testid="game-categories" className="px-12 py-8 bg-[#0f1113]">
-      <div className="grid grid-cols-4 gap-4">
+    <section data-testid="game-categories" className="px-12 py-8 ">
+      <div className="grid grid-cols-4 gap-1">
         {categories.map((category, index) => (
           <div
             key={index}
             data-testid={`category-${category.title.toLowerCase()}`}
-            className="relative group cursor-pointer rounded-xl overflow-hidden h-44 bg-[#1a1c1e] border border-white/5 hover:scale-[1.02]"
+            className="relative group cursor-pointer rounded-xl overflow-hidden h-44 bg-[#1B1C25] border border-white/5 hover:scale-[1.02]"
             style={{
               transition: "all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
             }}

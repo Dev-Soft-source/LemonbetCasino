@@ -4,7 +4,7 @@ import Sidebar from "./Sidebar";
 
 export const Layout = ({children}) => {
   return (
-    <div className="min-h-screen bg-[#141414] flex flex-col">
+    <div className="min-h-screen bg-[#15171e] flex flex-col">
       {/* HEADER */}
       <Header />
 
@@ -13,7 +13,7 @@ export const Layout = ({children}) => {
         <Sidebar />
 
         {/* CONTENT AREA */}
-        <div className="flex-1 w-[80vw] ml-16 mt-[80px] px-4">{children}</div>
+        <div className="flex-1 w-[78vw] ml-16 mt-[80px] px-4">{children}</div>
       </div>
 
       {/* FOOTER */}

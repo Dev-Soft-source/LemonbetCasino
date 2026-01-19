@@ -77,15 +77,15 @@ const slotGames = [
 
 const TopSlots = () => {
   return (
-    <section 
+    <section
       data-testid="top-slots-section"
-      className="px-12 py-8 bg-[#0f1113]"
+      className="px-12 py-8 ml-8 bg-[#1B1C25] "
     >
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl font-bold text-white uppercase tracking-tight">
           Top Slots
         </h2>
-        <button 
+        <button
           data-testid="top-slots-show-all"
           className="text-xs text-gray-400 hover:text-[#7bff00] font-bold px-4 py-2 bg-[#1a1c1e] rounded-md transition-all border border-transparent hover:border-[#7bff00]"
         >
@@ -101,8 +101,9 @@ const TopSlots = () => {
             className="group cursor-pointer relative"
           >
             {/* Game Card Container */}
-            <div className={`relative overflow-hidden rounded-2xl aspect-[3/4] ${game.bgColor} transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(123,255,0,0.3)] border border-white/5 group-hover:border-[#7bff00]/50`}>
-              
+            <div
+              className={`relative overflow-hidden rounded-2xl aspect-[3/4] ${game.bgColor} transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(123,255,0,0.3)] border border-white/5 group-hover:border-[#7bff00]/50`}
+            >
               {/* Background Art / Image */}
               <div className="absolute inset-0 z-0">
                 <img
@@ -116,7 +117,9 @@ const TopSlots = () => {
               {/* Provider Icon Tag (Top Right) */}
               {game.provider === "KTA" && (
                 <div className="absolute top-2 right-2 z-20 w-5 h-5 bg-red-600 rounded flex items-center justify-center border border-white/20">
-                  <span className="text-[10px] text-white font-black italic">KTA</span>
+                  <span className="text-[10px] text-white font-black italic">
+                    KTA
+                  </span>
                 </div>
               )}
 
