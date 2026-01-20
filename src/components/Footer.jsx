@@ -6,7 +6,7 @@ const Footer = () => {
   return (
     <footer
       data-testid="footer"
-      className="mt-12 ml-12 mr-6 rounded-2xl mb-12 py-8 border-t border-[#3a3a3d] bg-[#1B1C25]"
+      className="mt-12 ml-12 mr-6 rounded-t-2xl py-8 border-t border-[#3a3a3d] bg-[#1B1C25]"
     >
       {/* Navigation Links */}
       <div className="flex items-center justify-center gap-8 mb-6">

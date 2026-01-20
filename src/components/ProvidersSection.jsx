@@ -95,31 +95,9 @@ const ProvidersSection = () => {
       </div>
 
       <div className="relative">
-        {/* Fake shorter scrollbar track container */}
-        <div className="absolute bottom-0 left-0 w-[60%] overflow-hidden pointer-events-none">
-          <div
-            className="overflow-x-auto scrollbar-thumb-[#7bff00] scrollbar-track-transparent scrollbar-thin
-        [&::-webkit-scrollbar]:h-1
-        [&::-webkit-scrollbar]:w-1
-        [&::-webkit-scrollbar-thumb]:bg-[#7bff00]
-        [&::-webkit-scrollbar-thumb]:rounded-full
-      "
-            style={{ width: "100%" }}
-          >
-            {/* Invisible filler to trigger scrollbar */}
-            <div style={{ width: "200%" }} />
-          </div>
-        </div>
-
-        {/* Actual scrollable content */}
         <div
-          className="flex items-center gap-4 overflow-x-auto pb-2
-      [&::-webkit-scrollbar]:w-1
-      [&::-webkit-scrollbar]:h-1
-      [&::-webkit-scrollbar-track]:bg-none
-      [&::-webkit-scrollbar-thumb]:bg-[#7bff00]
-      [&::-webkit-scrollbar-thumb]:rounded-full
-      [
+          className="flex items-center gap-4 hide-scrollbar  overflow-x-auto pb-2
+      
     "
         >
           {providers.map((provider, index) => (
