@@ -82,7 +82,7 @@ const TopSlots = () => {
       className="px-12 py-4  bg-[#1B1C25] "
     >
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-3xl font-bold text-white uppercase tracking-tight">
+        <h2 className="text-xl font-bold text-white uppercase tracking-tight">
           Top Slots
         </h2>
         <button

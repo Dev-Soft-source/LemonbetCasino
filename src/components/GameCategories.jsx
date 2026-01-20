@@ -39,14 +39,14 @@ const GameCategories = () => {
           <div
             key={index}
             data-testid={`category-${category.title.toLowerCase()}`}
-            className="relative group cursor-pointer rounded-xl overflow-hidden h-44 bg-[#1B1C25] border border-white/5 hover:scale-[1.02]"
+            className="relative group cursor-pointer rounded-xl overflow-hidden h-44 bg-[#1B1C25] border border-white/5 "
             style={{
               transition: "all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
             }}
           >
             {/* Background Smoke/Glow Effect */}
             <div className="absolute inset-0 z-0 overflow-hidden">
-              <div className="absolute bottom-[-20%] right-[-10%] w-40 h-40 bg-[#7bff00] opacity-20 blur-[60px] group-hover:opacity-40 transition-opacity duration-500" />
+              <div className="absolute bottom-[-20%] right-[-10%] w-40 h-40 bg-[#7bff00] opacity-20 blur-[60px]  transition-opacity duration-500" />
               {/* Lightning/Electric effect overlay placeholder */}
               <div className="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
             </div>
@@ -67,13 +67,13 @@ const GameCategories = () => {
                 <img
                   src={category.image}
                   alt={category.title}
-                  className={`absolute  max-w-none z-20 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-110 transition-transform duration-500 ${category.assetClass}`}
+                  className={`absolute  max-w-none z-20 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]  transition-transform duration-500 ${category.assetClass}`}
                 />
               </div>
             </div>
 
             {/* Hover Green Border/Glow */}
-            <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#7bff00]/50 rounded-xl transition-colors duration-300" />
+            <div className="absolute inset-0 border-2 border-transparent  rounded-xl transition-colors duration-300" />
           </div>
         ))}
       </div>

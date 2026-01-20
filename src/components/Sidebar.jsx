@@ -14,16 +14,36 @@ const Sidebar = () => {
   }, []);
 
   const navItems = [
-    { icon: Home, label: "Home", path: PATHS.home },
-    { icon: Trophy, label: "Sport", path: PATHS.sport },
-    { icon: Gamepad2, label: "Casino", path: PATHS.casino },
-    { icon: Box, label: "Slots", path:PATHS.slots },
-    { icon: Gift, label: "Promotions", },
-    { icon: Zap, label: "Fast Games", path:PATHS.games },
+    {
+      icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910156/home_riujsl.png",
+      label: "Home",
+      path: PATHS.home,
+    },
+    {
+      icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/download_qpkals.png",
+      label: "Sport",
+      path: PATHS.sport,
+    },
+    {
+      icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/routlie_fksolv.png",
+      label: "Casino",
+      path: PATHS.casino,
+    },
+    {
+      icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/slots_ypdyp6.png",
+      label: "Slots",
+      path: PATHS.slots,
+    },
+    
+    {
+      icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/fast_lup4dn.png",
+      label: "Fast Games",
+      path: PATHS.games,
+    },
   ];
   return (
-    <aside className="fixed left-0 mt-16 top-0 h-[93vh] w-24 bg-[#1B1C25] flex flex-col items-center py-8 z-50">
-      <div className="flex flex-col gap-5">
+    <aside className="fixed  left-0 mt-16 top-0 h-[93vh] w-24 bg-[#1B1C25] flex flex-col items-center py-8 z-50">
+      <div className="flex mt-5 flex-col gap-5">
         {navItems.map((item, index) => {
           const isActive = location.pathname === item.path;
 
@@ -31,28 +51,33 @@ const Sidebar = () => {
             <Link
               to={item.path}
               key={index}
-              className={`p-3 rounded-2xl border-2 flex items-center justify-center transition-all duration-300 ${
+              className={`p-3 rounded-2xl border-2 flex items-center justify-center transition-all  ${
                 isActive
                   ? "border-[#7bff00] text-[#7bff00] shadow-[0_0_15px_rgba(123,255,0,0.2)]"
                   : "border-[#2a2d37] text-gray-500 hover:border-gray-600"
               }`}
             >
-              <item.icon
-                className={`w-7 h-7 ${isActive ? "drop-shadow-[0_0_3px_#7bff00]" : ""}`}
+              <img
+                src={item.icon}
+                className={`transition-all  ${
+                  isActive
+                    ? "brightness-0 invert sepia saturate-[500%] hue-rotate-[75deg]"
+                    : "brightness-0 invert contrast-75"
+                }`}
               />
             </Link>
           );
         })}
       </div>
 
-      <div className="mt-auto flex flex-col items-center text-center px-2">
-        <div className="text-white text-[11px] font-bold leading-tight">
+      <div className="mt-40 ml-1 flex flex-col  px-2">
+        <div className="text-white text-[13px] font-bold leading-tight">
           {time.toLocaleDateString("en-GB", { weekday: "long" })}
         </div>
-        <div className="text-white text-[11px] font-bold leading-tight mb-1">
+        <div className="text-white text-[13px] font-bold leading-tight mb-1">
           {time.toLocaleDateString("en-GB").replace(/\//g, ".")}
         </div>
-        <div className="text-[#7bff00] text-2xl font-medium tracking-tighter">
+        <div className="text-[#7bff00] text-3xl font-medium tracking-tighter">
           {time.toLocaleTimeString("en-GB", {
             hour: "2-digit",
             minute: "2-digit",
