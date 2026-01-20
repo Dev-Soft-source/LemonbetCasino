@@ -5,7 +5,7 @@ import GameCategories from '../components/GameCategories';
 import ProvidersSection from '../components/ProvidersSection';
 import TopSlots from '../components/TopSlots';
 import TopLive from '../components/TopLive';
-
+import { Outlet } from 'react-router-dom';
 export const HomePage = () => {
 
 
