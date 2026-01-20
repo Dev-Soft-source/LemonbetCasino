@@ -62,18 +62,7 @@ const liveGames = [
     image: "https://images.unsplash.com/photo-1625888791210-40ea41c1d0f3?w=300",
     live: true,
   },
-  {
-    name: "Sic Bo Live",
-    provider: "Pragmatic",
-    image: "https://images.unsplash.com/photo-1766711081731-3f1d0de7fd98?w=300",
-    live: true,
-  },
-  {
-    name: "Gold Roulette",
-    provider: "Evolution",
-    image: "https://images.unsplash.com/photo-1759701547315-cc8b7f2100f3?w=300",
-    live: true,
-  },
+  
 ];
 const TopLive = () => {
   return (
@@ -94,7 +83,7 @@ const TopLive = () => {
       </div>
 
       <div
-        className="flex flex-row gap-4 overflow-x-auto pb-6 pt-2 
+        className="flex flex-row gap-4 overflow-x-auto pb-6 hide-scrollbar pt-2 
         scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#7bff00]
         [&::-webkit-scrollbar]:h-2
         [&::-webkit-scrollbar-track]:bg-white/5

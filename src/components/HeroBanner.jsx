@@ -103,14 +103,14 @@ const HeroBanner = () => {
 
   return (
     <div
-      className="relative mt-12 h-[400px] overflow-hidden bg-[#111] rounded-2xl font-sans group"
+      className="relative mt-6 md:mt-12 h-[300px] sm:h-[350px] md:h-[400px] overflow-hidden bg-[#111] rounded-2xl font-sans group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* ANIMATED SLIDE TRACK */}
+
       <div
         className="flex h-full transition-transform duration-700 ease-in-out"
         style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -120,32 +120,33 @@ const HeroBanner = () => {
             key={slide.id}
             className="relative min-w-full h-full flex-shrink-0"
           >
-            {/* Background Image Layer */}
+
             <div className="absolute inset-0 z-0">
               <img
                 src={slide.image}
                 alt="Background"
-                className="w-full h-full object-cover object-right opacity-80"
+                className="w-full h-full object-cover object-center md:object-right opacity-80"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent" />
+
+              <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 md:via-black/40 to-transparent" />
             </div>
 
             {/* Content Overlay */}
-            <div className="relative z-30 h-full flex flex-col justify-center px-20">
-              <div className="max-w-2xl space-y-6">
-                <div className="space-y-2">
-                  <p className="text-white text-xl font-bold tracking-tight">
+            <div className="relative z-30 h-full flex flex-col justify-center px-6 sm:px-12 md:px-20">
+              <div className="max-w-xs sm:max-w-md md:max-w-2xl space-y-4 md:space-y-6">
+                <div className="space-y-1 md:space-y-2">
+                  <p className="text-white text-sm sm:text-lg md:text-xl font-bold tracking-tight">
                     {slide.subtitle}
                   </p>
-                  <h1 className="text-7xl font-black text-[#7bff00] leading-tight drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)]">
+                  <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-[#7bff00] leading-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
                     {slide.title}
                   </h1>
                 </div>
                 <button
-                  className="px-12 py-4 rounded-full text-black font-black text-lg uppercase tracking-wider transition-all hover:scale-105"
+                  className="px-6 sm:px-8 md:px-12 py-3 md:py-4 rounded-full text-black font-black text-xs sm:text-base md:text-lg uppercase tracking-wider transition-all hover:scale-105 active:scale-95"
                   style={{
                     background: "linear-gradient(to bottom, #b4ec51, #7dbb00)",
-                    boxShadow: "0 6px 0px #5a8500, 0 10px 20px rgba(0,0,0,0.3)",
+                    boxShadow: "0 4px 0px #5a8500, 0 10px 20px rgba(0,0,0,0.3)",
                   }}
                 >
                   {slide.buttonText}
@@ -156,46 +157,44 @@ const HeroBanner = () => {
         ))}
       </div>
 
-      {/* FIXED ELEMENTS (Lemons, Logo, Controls) */}
-      {/* Keep these outside the sliding track so they stay in place */}
-      <div className="absolute top-[-20px] left-[40%] text-7xl opacity-90 rotate-12 z-20 pointer-events-none">
+      <div className="hidden sm:block absolute top-[-10px] left-[45%] text-4xl md:text-7xl opacity-90 rotate-12 z-20 pointer-events-none">
         🍋
       </div>
-      <div className="absolute bottom-10 left-[35%] text-8xl opacity-100 -rotate-12 z-20 pointer-events-none drop-shadow-2xl">
+      <div className="hidden sm:block absolute bottom-10 left-[35%] text-5xl md:text-8xl opacity-100 -rotate-12 z-20 pointer-events-none drop-shadow-2xl">
         🍋
       </div>
 
-      {/* Brand Logo */}
-      <div className="absolute top-10 right-10 z-40 flex items-center gap-2">
-        <div className="flex items-center gap-1 bg-black/20 backdrop-blur-sm px-4 py-2 rounded-full border border-white/10 text-white font-bold">
-          <span className="text-2xl">🍋</span> Lemonbet
+
+      <div className="absolute top-4 right-4 md:top-10 md:right-10 z-40 flex items-center gap-2">
+        <div className="flex items-center gap-1 bg-black/40 backdrop-blur-md px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-white/10 text-white font-bold text-sm md:text-xl transition-all">
+          <span className="text-lg md:text-2xl">🍋</span> Lemonbet
         </div>
       </div>
 
-      {/* Nav Buttons */}
+
       <button
         onClick={handlePrev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-40 text-white/30 hover:text-white transition-opacity opacity-0 group-hover:opacity-100"
+        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-40 text-white hover:text-white transition-opacity hidden md:block"
       >
-        <ChevronLeft className="w-10 h-10" strokeWidth={3} />
+        <ChevronLeft className="w-8 h-8 md:w-10 md:h-10" strokeWidth={3} />
       </button>
       <button
         onClick={handleNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-40 text-white/30 hover:text-white transition-opacity opacity-0 group-hover:opacity-100"
+        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-40 text-white hover:text-white transition-opacity hidden md:block"
       >
-        <ChevronRight className="w-10 h-10" strokeWidth={3} />
+        <ChevronRight className="w-8 h-8 md:w-10 md:h-10" strokeWidth={3} />
       </button>
 
-      {/* Pagination */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-40">
+
+      <div className="absolute bottom-4 md:bottom-8 left-1/2 -translate-x-1/2 flex gap-2 md:gap-3 z-40">
         {bannerSlides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`h-2 rounded-full transition-all duration-300 ${
+            className={`h-1.5 md:h-2 rounded-full transition-all duration-300 ${
               index === currentSlide
-                ? "bg-[#7bff00] w-8 shadow-[0_0_10px_#7bff00]"
-                : "bg-white/30 w-2"
+                ? "bg-[#7bff00] w-6 md:w-8 shadow-[0_0_10px_#7bff00]"
+                : "bg-white/30 w-1.5 md:w-2"
             }`}
           />
         ))}

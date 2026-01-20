@@ -1,0 +1,122 @@
+import React from "react";
+import { User, History, Lock, LogOut, ChevronLeft, Pencil } from "lucide-react";
+
+const LogoutModal = () => {
+  const menuItems = [
+    { icon: <User size={18} />, label: "USER INFORMATION", active: true },
+    { icon: <History size={18} />, label: "HISTORY", active: false },
+    { icon: <Lock size={18} />, label: "CHANGE PASSWORD", active: false },
+    { icon: <LogOut size={18} />, label: "LOG OUT", active: false },
+  ];
+
+  return (
+    <div className="mt-12  bg-[#15171e] flex  justify-center p-4">
+      {/* Main Container */}
+      <div className="w-full max-w-6xl bg-[#1B1C25] rounded-[32px] border border-white/5 flex flex-col md:flex-row overflow-hidden shadow-2xl">
+        {/* Left Sidebar */}
+        <div className="w-full md:w-72 p-8 border-r border-white/5">
+          <div className="flex items-center gap-3 mb-10 cursor-pointer group">
+            <div className="bg-[#7bff00] p-1.5 rounded-full text-black group-hover:scale-110 transition-transform">
+              <ChevronLeft size={20} strokeWidth={3} />
+            </div>
+            <h2 className="text-white text-2xl font-black tracking-tight">
+              Personal Area
+            </h2>
+          </div>
+
+          <nav className="space-y-3">
+            {menuItems.map((item, index) => (
+              <button
+                key={index}
+                className={`w-full flex items-center gap-4 px-6 py-4 rounded-2xl font-bold text-sm transition-all duration-300 ${
+                  item.active
+                    ? "bg-[#7bff00] text-black shadow-[0_0_20px_rgba(123,255,0,0.4)]"
+                    : "bg-[#13151b] text-white hover:bg-[#252833] border border-white/5"
+                }`}
+              >
+                <span
+                  className={item.active ? "text-black/70" : "text-gray-500"}
+                >
+                  {item.icon}
+                </span>
+                {item.label}
+              </button>
+            ))}
+          </nav>
+        </div>
+
+        {/* Right Content Area */}
+        <div className="flex-1 p-8 md:p-12">
+          <div className="mb-10">
+            <h3 className="text-white text-2xl font-bold mb-2">User info</h3>
+            <p className="text-gray-500 text-sm">
+              Here you can view your personal data, as well as find out your
+              balance
+            </p>
+          </div>
+
+          {/* Form Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Username Field */}
+            <div className="space-y-2">
+              <label className="text-gray-600 text-xs font-bold ml-1">
+                Username:
+              </label>
+              <div className="w-full bg-[#13151b] border border-white/10 rounded-2xl px-6 py-4 text-white font-medium">
+                Pruebacronos
+              </div>
+            </div>
+
+            {/* Balance Field */}
+            <div className="space-y-2">
+              <label className="text-gray-600 text-xs font-bold ml-1">
+                Balance:
+              </label>
+              <div className="w-full bg-[#13151b] border border-white/10 rounded-2xl px-6 py-4 font-bold">
+                <span className="text-[#7bff00]">5000.00</span>
+                <span className="text-white ml-2">ARS</span>
+              </div>
+            </div>
+
+            {/* Input Fields with Edit Icons */}
+            {[
+              { label: "Firstname", placeholder: "Firstname" },
+              { label: "Lastname", placeholder: "Lastname" },
+              {
+                label: "Email",
+                placeholder: "Email",
+                error: "Email is required",
+              },
+              { label: "Phone", placeholder: "Phone" },
+            ].map((field, idx) => (
+              <div key={idx} className="space-y-2">
+                <div className="relative group">
+                  <input
+                    type="text"
+                    placeholder={field.placeholder}
+                    className={`w-full bg-[#13151b] border rounded-2xl px-6 py-4 text-white placeholder-gray-700 outline-none transition-all ${
+                      field.error
+                        ? "border-red-500/50"
+                        : "border-white/10 focus:border-[#7bff00]/50"
+                    }`}
+                  />
+                  <Pencil
+                    size={16}
+                    className="absolute right-6 top-1/2 -translate-y-1/2 text-gray-700 group-hover:text-gray-400 cursor-pointer transition-colors"
+                  />
+                </div>
+                {field.error && (
+                  <p className="text-red-500 text-[10px] font-bold ml-1 uppercase tracking-wider">
+                    {field.error}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default LogoutModal;

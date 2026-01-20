@@ -1,7 +1,9 @@
 import React from "react";
 import { Bell, Mail } from "lucide-react";
-
+import { Link } from "react-router-dom";
+import LoginModal from "./modal/LoginModal";
 const Header = () => {
+  const [showLogin, setShowLogin] = React.useState(false);
   return (
     <header className="fixed top-0 w-screen right-0 z-40 bg-[#1B1C25] h-20 flex items-center justify-between px-6  ">
       <div className="flex items-center gap-3">
@@ -21,24 +23,24 @@ const Header = () => {
       <div className="flex items-center gap-4">
         <button
           data-testid="promotions-button"
-          className="px-6 py-2 rounded-full border border-[#7bff00] text-white hover:bg-[#7bff00] hover:text-black font-semibold"
+          className="px-6 py-2 rounded-full border hidden md:block border-[#7bff00] text-[#7bff00] hover:bg-gray-700 font-semibold"
           style={{ transition: "background-color 0.3s, color 0.3s" }}
         >
           PROMOTIONS
         </button>
-        <div
-          data-testid="account-balance"
-          className="px-4 py-2 rounded-full border border-[#3a3a3d] bg-[#1a1a1d] text-white flex items-center gap-2"
-        >
-          <span className="font-semibold">5000.00 ARS</span>
-        </div>
+        <Link
+          to='/logout'
+          className="px-4 py-2 border border-[#7bff00] rounded-full ">
+          <span className="text-[#7bff00]">5000.00</span>
+          <span className="text-white ml-2">ARS</span>
+        </Link>
         <button
-          data-testid="notifications-button"
-          className="relative p-2 hover:bg-[#3a3a3d] rounded-full"
-          style={{ transition: "background-color 0.3s" }}
+          className="border border-black rounded-2xl py-2 px-4 font-semibold text-black bg-gradient-to-br from-[#d4fc79] to-[#96e6a1]"
+          onClick={() => setShowLogin(true)}
         >
-          <Mail className="w-5 h-5" />
+          LOGIN
         </button>
+        <LoginModal isOpen={showLogin} onClose={() => setShowLogin(false)} />
       </div>
     </header>
   );
