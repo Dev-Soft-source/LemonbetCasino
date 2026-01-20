@@ -93,18 +93,20 @@ const TopSlots = () => {
         </button>
       </div>
 
-      <div className="grid grid-cols-6 gap-3">
+      <div
+        className="flex flex-row gap-3 overflow-x-auto no-scrollbar 
+        [-ms-overflow-style:none] [scrollbar-width:none] 
+        [&::-webkit-scrollbar]:hidden"
+      >
         {slotGames.map((game, index) => (
           <div
             key={index}
             data-testid={`slot-game-${index}`}
-            className="group cursor-pointer relative"
+            className="group cursor-pointer relative min-w-[140px] sm:min-w-[160px] md:min-w-[180px] lg:min-w-[180px] flex-shrink-0"
           >
-            {/* Game Card Container */}
             <div
-              className={`relative overflow-hidden rounded-2xl aspect-[3/4] ${game.bgColor} transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(123,255,0,0.3)] border border-white/5 group-hover:blur-none group-hover:border-[#7bff00]/50`}
+              className={`relative overflow-hidden rounded-2xl aspect-[3/4] ${game.bgColor} transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(123,255,0,0.3)] border border-white/5 group-hover:border-[#7bff00]/50`}
             >
-              {/* Background Art / Image */}
               <div className="absolute inset-0 z-0">
                 <img
                   src={game.image}
@@ -114,7 +116,7 @@ const TopSlots = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               </div>
 
-              {/* Provider Icon Tag (Top Right) */}
+
               {game.provider === "KTA" && (
                 <div className="absolute top-2 right-2 z-20 w-5 h-5 bg-red-600 rounded flex items-center justify-center border border-white/20">
                   <span className="text-[10px] text-white font-black italic">
@@ -123,27 +125,27 @@ const TopSlots = () => {
                 </div>
               )}
 
-              {/* RTP Badge (Hidden on image but useful - kept minimal) */}
+
               <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity z-20">
                 <span className="bg-black/60 backdrop-blur-md text-[#7bff00] text-[10px] font-bold px-1.5 py-0.5 rounded">
                   {game.rtp}
                 </span>
               </div>
 
-              {/* Game Info Overlay */}
+
               <div className="absolute inset-x-0 bottom-0 p-3 z-10 flex flex-col items-center text-center">
-                <h3 className="text-white text-xl font-black uppercase leading-tight tracking-tighter drop-shadow-md group-hover:text-[#7bff00] transition-colors">
+                <h3 className="text-white text-base sm:text-xl font-black uppercase leading-tight tracking-tighter drop-shadow-md group-hover:text-[#7bff00] transition-colors">
                   {game.name}
                 </h3>
-                <p className="text-[13px] font-bold text-white/60 tracking-widest mt-0.5">
+                <p className="text-[11px] sm:text-[13px] font-bold text-white/60 tracking-widest mt-0.5">
                   {game.provider}
                 </p>
               </div>
 
-              {/* Play Hover Overlay */}
+
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-300 z-20">
-                <div className="w-12 h-12 bg-[#7bff00] rounded-full flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                  <div className="w-0 h-0 border-t-[8px] border-t-transparent border-l-[12px] border-l-black border-b-[8px] border-b-transparent ml-1" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#7bff00] rounded-full flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                  <div className="w-0 h-0 border-t-[6px] sm:border-t-[8px] border-t-transparent border-l-[10px] sm:border-l-[12px] border-l-black border-b-[6px] sm:border-b-[8px] border-b-transparent ml-1" />
                 </div>
               </div>
             </div>
