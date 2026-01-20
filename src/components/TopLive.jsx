@@ -93,14 +93,23 @@ const TopLive = () => {
         </button>
       </div>
 
-      <div className="grid grid-cols-6 gap-3">
+      <div
+        className="flex flex-row gap-4 overflow-x-auto pb-6 pt-2 
+        scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#7bff00]
+        [&::-webkit-scrollbar]:h-2
+        [&::-webkit-scrollbar-track]:bg-white/5
+        [&::-webkit-scrollbar-track]:rounded-full
+        [&::-webkit-scrollbar-thumb]:bg-[#7bff00]
+        [&::-webkit-scrollbar-thumb]:rounded-full
+        "
+      >
         {liveGames.map((game, index) => (
           <div
             key={index}
             data-testid={`live-game-${index}`}
-            className="group cursor-pointer relative"
+            className="group cursor-pointer relative min-w-[180px] flex-shrink-0"
           >
-            {/* Game Card Container */}
+            {/* ... rest of your Game Card Container logic remains exactly the same ... */}
             <div className="relative overflow-hidden rounded-2xl aspect-[3/4] bg-[#1a1c1e] transition-all duration-300 border border-white/5 group-hover:border-[#7bff00]/50 group-hover:shadow-[0_0_20px_rgba(123,255,0,0.2)]">
               {/* Background Art / Image */}
               <div className="absolute inset-0 z-0">
@@ -129,7 +138,7 @@ const TopLive = () => {
                 </h3>
               </div>
 
-              {/* Provider Logo (Bottom Center) */}
+              {/* Provider Logo */}
               <div className="absolute inset-x-0 bottom-4 z-10 flex justify-center opacity-80 group-hover:opacity-100 transition-opacity">
                 <div className="flex flex-col items-center gap-0.5">
                   <span className="text-white text-[13px] font-black  tracking-tighter">
@@ -139,7 +148,7 @@ const TopLive = () => {
                 </div>
               </div>
 
-              {/* LIVE Badge (Top Left - Modern Pill) */}
+              {/* LIVE Badge */}
               {game.live && (
                 <div className="absolute top-3 left-3 z-20">
                   <div className="flex items-center gap-1 bg-red-600/90 backdrop-blur-sm px-2 py-0.5 rounded shadow-lg">
