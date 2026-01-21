@@ -5,52 +5,56 @@ const LoginModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0  "
-        onClick={onClose}
-      />
-      <div className="relative w-full max-w-4xl bg-[#1a1c24] rounded-[40px] overflow-hidden flex flex-col md:flex-row shadow-2xl border border-white/5">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-none p-4">
+      {/* Click outside to close */}
+      <div className="absolute inset-0" onClick={onClose} />
+
+      <div className="relative w-full max-w-2xl bg-none rounded-[32px] overflow-hidden flex flex-col md:flex-row ">
+        {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 z-50 text-gray-400 hover:text-white transition-colors"
+          className="absolute top-5 right-5 z-50 text-gray-300 hover:text-white transition"
         >
           <X size={24} />
         </button>
 
-        <div className="relative w-full md:w-1/2 min-h-[400px] bg-gradient-to-br from-[#d4fc79] to-[#96e6a1] flex items-center justify-center overflow-hidden">
+        {/* Left side gradient + character */}
+        <div className="relative rounded-tl-[30px] rounded-bl-[30px] w-full md:w-1/2 h-[46vh] mt-[2vh] bg-gradient-to-br from-[#d4fc79] to-[#96e6a1] flex items-end ">
           <img
             src="https://res.cloudinary.com/dlqirm28c/image/upload/v1768920137/cute-girl-DJMXA-Bp_eorhyw.png"
-            alt="Welcome character"
-            className="w-4/5 h-4/5 object-contain z-10"
+            alt="Character"
+            className="w-full object-contain"
           />
-
-          <div className="absolute inset-0 bg-white/20 blur-3xl rounded-full scale-75" />
         </div>
 
-        <div className="w-full md:w-1/2 [clip-path:polygon(0_0,100%_0,100%_100%,20px_100%)] bg-[#1b1d26] p-12 flex flex-col justify-center">
-          {/* Logo and Header */}
-          <div className="flex items-center gap-2 mb-8">
-            <div className="flex items-center gap-1">
-              <span className="text-2xl">🍋</span>
-              <span className="text-white font-bold text-2xl tracking-tight">
-                Lemonbet
-              </span>
-            </div>
+        {/* Right side form */}
+        <div className="relative  w-full md:w-[55%] bg-[#0f111a] p-12 flex flex-col justify-center">
+          {/* Header */}
+          {/* SLANTED DIVIDER */}
+          <div className="absolute left-[-40px] -top-3 -bottom-3 rounded-tl-[40px] rounded-bl-[40px]  w-[70px] bg-[#0f111a] rotate-[-8deg] origin-right"></div>
+
+          {/* Header */}
+          <div className="flex items-center gap-2 mb-8 relative z-10">
+            <span className="text-2xl">🍋</span>
+            <span className="text-white font-bold text-2xl tracking-tight">
+              Lemonbet
+            </span>
             <div className="h-4 w-[1px] bg-gray-600 mx-2" />
             <span className="text-gray-400 text-lg">Login</span>
           </div>
 
-          <h2 className="text-white text-3xl font-bold mb-8">
-            Glad to see you!
+          {/* Title */}
+          <h2 className="text-white text-3xl font-bold mb-8 relative z-10">
+            Good to see you!
           </h2>
 
-          <form className="space-y-4 ">
+          {/* Form */}
+          <form className="space-y-4">
             <div className="relative">
               <input
                 type="text"
                 placeholder="Username"
-                className="w-full bg-[#13151b] border border-white/5 rounded-xl px-4 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#7bff00]/50 transition-colors"
+                className="w-full bg-[#13151b] border border-white/10 rounded-xl px-4 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#7bff00]/40 transition-colors"
               />
             </div>
 
@@ -58,7 +62,7 @@ const LoginModal = ({ isOpen, onClose }) => {
               <input
                 type="password"
                 placeholder="Password"
-                className="w-full bg-[#13151b] border border-white/5 rounded-xl px-4 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#7bff00]/50 transition-colors"
+                className="w-full bg-[#13151b] border border-white/10 rounded-xl px-4 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#7bff00]/40 transition-colors"
               />
               <button
                 type="button"
@@ -68,9 +72,10 @@ const LoginModal = ({ isOpen, onClose }) => {
               </button>
             </div>
 
+            {/* Submit */}
             <button
               type="submit"
-              className="w-full py-4 mt-4 bg-gradient-to-b from-[#c5f82a] to-[#a3d900] text-black font-black rounded-xl uppercase tracking-wider hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_4px_15px_rgba(123,255,0,0.3)]"
+              className="w-full py-4 mt-4 bg-gradient-to-b from-[#bdfc2b] to-[#9fd800] text-black font-black rounded-xl uppercase tracking-wider hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_4px_15px_rgba(123,255,0,0.3)]"
             >
               Login
             </button>

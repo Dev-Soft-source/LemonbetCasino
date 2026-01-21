@@ -86,9 +86,8 @@ const ProvidersSection = () => {
         </h2>
 
         <button
-          data-testid="providers-show-all"
-          className="text-sm text-gray-400 border border-gray-400 px-4 py-2 rounded-md hover:bg-gray-800 font-semibold  bg-[#1a1c1e] "
-          style={{ transition: "color 0.3s" }}
+          data-testid="top-live-show-all"
+          className="text-sm text-white border border-gray-700 px-4 py-2 rounded-xl hover:bg-gray-900 font-extrabold  bg-[#1B1C25] "
         >
           SHOW ALL
         </button>
