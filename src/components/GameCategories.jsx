@@ -34,7 +34,7 @@ const GameCategories = () => {
   return (
     <section
       data-testid="game-categories"
-      className="py-4 "
+      className="pt-4 "
     >
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 lg:gap-1 h-64">
         {categories.map((category, index) => (
