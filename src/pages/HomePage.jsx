@@ -7,18 +7,15 @@ import TopSlots from '../components/TopSlots';
 import TopLive from '../components/TopLive';
 import { Outlet } from 'react-router-dom';
 export const HomePage = () => {
-
-
   return (
     <Layout >
-      <main>
-        <HeroBanner />
-        <GameCategories />
-        <ProvidersSection />
-        <TopSlots />
-        <TopLive />
-      </main>
+      <HeroBanner />
 
+      <GameCategories />
+      <ProvidersSection />
+      <TopSlots />
+      <TopLive />
+    
     </Layout>      
   );
 };

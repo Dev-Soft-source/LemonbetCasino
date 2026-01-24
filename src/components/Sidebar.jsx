@@ -15,30 +15,45 @@ const Sidebar = () => {
 
   const navItems = [
     {
-      icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910156/home_riujsl.png",
+      icon: {
+        active: "/assets/sidebar/home_c.png",
+        inactive: "/assets/sidebar/home_w.png"
+      },
       label: "Home",
       path: PATHS.home,
     },
     {
-      icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/download_qpkals.png",
+      icon: {
+        active: "/assets/sidebar/sport_c.png",
+        inactive: "/assets/sidebar/sport_w.png"
+      },
       label: "Sport",
       path: PATHS.sport,
     },
     {
-      icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/routlie_fksolv.png",
+      icon: {        
+        active: "/assets/sidebar/slots_c.png",
+        inactive: "/assets/sidebar/slots_w.png"
+      },
       label: "Casino",
       path: PATHS.casino,
     },
     {
-      icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/slots_ypdyp6.png",
+      icon: {
+        active: "/assets/sidebar/routlie_c.png",
+        inactive: "/assets/sidebar/routlie_w.png"
+      },
       label: "Slots",
-      path: PATHS.slots,
+      path: PATHS.liveCasino,
     },
     
     {
-      icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/fast_lup4dn.png",
+      icon: {
+        active: "/assets/sidebar/fast_c.png",
+        inactive: "/assets/sidebar/fast_w.png"
+      },
       label: "Fast Games",
-      path: PATHS.games,
+      path: PATHS.crash,
     },
   ];
   return (
@@ -58,12 +73,9 @@ const Sidebar = () => {
               }`}
             >
               <img
-                src={item.icon}
-                className={`transition-all  ${
-                  isActive
-                    ? "brightness-0 invert sepia saturate-[500%] hue-rotate-[75deg]"
-                    : "brightness-0 invert contrast-75"
-                }`}
+                src={isActive ? item.icon.active : item.icon.inactive}
+                alt={item.label}
+                className="w-8 h-8"
               />
             </Link>
           );

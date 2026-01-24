@@ -103,7 +103,7 @@ const HeroBanner = () => {
 
   return (
     <div
-      className="relative mt-6 md:mt-12 h-[300px] sm:h-[350px] md:h-[400px] overflow-hidden bg-[#111] rounded-2xl font-sans group"
+      className="relative mt-6 md:mt-12 h-[300px] border-t w-full border-b border-[#3a3a3d] sm:h-[350px] md:h-[400px] overflow-hidden bg-[#111] rounded-2xl font-sans group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -157,32 +157,18 @@ const HeroBanner = () => {
         ))}
       </div>
 
-      <div className="hidden sm:block absolute top-[-10px] left-[45%] text-4xl md:text-7xl opacity-90 rotate-12 z-20 pointer-events-none">
-        🍋
-      </div>
-      <div className="hidden sm:block absolute bottom-10 left-[35%] text-5xl md:text-8xl opacity-100 -rotate-12 z-20 pointer-events-none drop-shadow-2xl">
-        🍋
-      </div>
-
-
-      <div className="absolute top-4 right-4 md:top-10 md:right-10 z-40 flex items-center gap-2">
-        <div className="flex items-center gap-1 bg-black/40 backdrop-blur-md px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-white/10 text-white font-bold text-sm md:text-xl transition-all">
-          <span className="text-lg md:text-2xl">🍋</span> Lemonbet
-        </div>
-      </div>
-
 
       <button
         onClick={handlePrev}
-        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-40 text-white hover:text-white transition-opacity hidden md:block"
+        className="absolute left-1 md:left-1 top-1/2 -translate-y-1/2 z-40 text-white/30 hover:text-white transition-opacity hidden md:block"
       >
-        <ChevronLeft className="w-8 h-8 md:w-10 md:h-10" strokeWidth={3} />
+        <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2} />
       </button>
       <button
         onClick={handleNext}
-        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-40 text-white hover:text-white transition-opacity hidden md:block"
+        className="absolute right-1 md:right-2 top-1/2 -translate-y-1/2 z-40 text-white/30 hover:text-white transition-opacity hidden md:block"
       >
-        <ChevronRight className="w-8 h-8 md:w-10 md:h-10" strokeWidth={3} />
+        <ChevronRight className="w-8 h-8 md:w-10 md:h-10" strokeWidth={2} />
       </button>
 
 

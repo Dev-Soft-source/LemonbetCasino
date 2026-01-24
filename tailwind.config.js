@@ -8,7 +8,7 @@ module.exports = {
 	theme: {
 	  extend: {
 		fontFamily: {
-		  sans: ['Inter', 'sans-serif'],
+		  sans: ['Poppins', 'sans-serif'],
 		},
   
 		borderRadius: {
@@ -104,7 +104,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
+        sans: ["Poppins", "sans-serif"],
       },
 
       borderRadius: {

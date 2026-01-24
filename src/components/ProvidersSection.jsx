@@ -96,9 +96,11 @@ const ProvidersSection = () => {
 
       <div className="relative">
         <div
-          className="flex items-center gap-4 hide-scrollbar  overflow-x-auto pb-2
-      
-    "
+          className="flex items-center gap-4 overflow-x-auto pb-2 scroll-smooth"
+          style={{ 
+            scrollbarColor: '#7bff00 rgba(27, 28, 37, 0.3)',
+            scrollbarWidth: 'thin',
+          }}
         >
           {providers.map((provider, index) => (
             <div
@@ -106,7 +108,7 @@ const ProvidersSection = () => {
               className="flex-shrink-0 px-6 py-3 mb-2 bg-[#1B1C25] border border-[#3a3a3d] rounded-lg hover:border-[#7bff00] cursor-pointer flex items-center gap-3"
               style={{ transition: "border-color 0.3s" }}
             >
-              <img src={provider.logo} className="w-15 h-10" />
+              <img src={provider.logo} alt={provider.name} className="w-15 h-10 object-contain" />
             </div>
           ))}
         </div>

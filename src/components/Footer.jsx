@@ -13,7 +13,6 @@ const Footer = () => {
   return (
     <footer
       data-testid="footer"
-      /* Removed fixed ml-12 mr-6 and added responsive margins/padding */
       className="mt-12  md:ml-12 md:mr-6 rounded-t-2xl py-8 border-t border-[#3a3a3d] bg-[#1B1C25]"
     >
       {/* Navigation Links - flex-wrap allows links to flow to next line on mobile */}
