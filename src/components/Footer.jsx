@@ -13,7 +13,7 @@ const Footer = () => {
   return (
     <footer
       data-testid="footer"
-      className="mt-12  md:ml-12 md:mr-6 rounded-t-2xl py-8 border-t border-[#3a3a3d] bg-[#1B1C25]"
+      className="mt-2 sm:mt-6  md:ml-12 md:mr-6 rounded-t-2xl py-8 border-t border-[#3a3a3d] bg-[#1B1C25]"
     >
       {/* Navigation Links - flex-wrap allows links to flow to next line on mobile */}
       <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 mb-8 px-4">

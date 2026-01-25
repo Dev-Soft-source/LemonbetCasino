@@ -47,8 +47,8 @@ export const Layout = ({ children }) => {
         </div>
 
         {/* CONTENT AREA */}
-        <div className="flex-1 w-full md:ml-[4.5rem] mt-[70px] md:mt-[80px] px-4 overflow-x-hidden">
-          <main className="mx-auto py-4 md:pr-6 md:pl-12">
+        <div className="flex-1 w-full md:ml-[4.5rem] mt-[70px] md:mt-[80px] px-1 sm:px-4 overflow-x-hidden">
+          <main className="mx-auto py-4 pl-2 pr-2 md:pr-6 md:pl-12">
             {children}
           </main>
           <Footer />

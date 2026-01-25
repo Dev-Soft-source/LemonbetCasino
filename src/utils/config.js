@@ -13,7 +13,7 @@ const axiosRESTConfig = {
 };
 
 const Config = {
-  localStoragePrefix: "Casinozeus_",
+  localStoragePrefix: "Lemonbet_",
   axiosRESTConfig,
   axiosConfig,
   // NotificationRequestIntervalMs:

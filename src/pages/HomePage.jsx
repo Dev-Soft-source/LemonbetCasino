@@ -23,9 +23,7 @@ export const HomePage = ({ categories, address, resultTopGames }) => {
   const [topGames, setTopGames] = useState([]);
   const [topLiveCasino, setTopLiveCasino] = useState([]);
   const [topCrashGames, setTopCrashGames] = useState([]);
-
   
-
   useEffect(() => {
     if(resultTopGames) {
       setTopGames(resultTopGames.top_slot);
@@ -123,20 +121,25 @@ export const HomePage = ({ categories, address, resultTopGames }) => {
       <HeroBanner />
 
       <GameCategories />
-      <div className="bg-[#1B1C25] pb-6 rounded-3xl">
+      {isLoading && (
+        <div className="flex flex-col justify-center items-center h-full py-10">
+          <img src="/assets/games-not-found.png" alt="Games not found" className="w-48 sm:w-64 h-48 sm:h-64" />
+          <p className="text-white text-center text-sm sm:text-lg font-bold mt-4">Buscamos por todas partes, pero no encontramos nada</p>
+        </div>
+      )}
+      <div className="bg-[#1B1C25] sm:pb-6 rounded-3xl">
         <ProvidersSection providers={categories} />
         {topGames.length > 0 && (
             <GameSection
               title="Juegos Principales"
               games={topCasino}
               link={PATHS.casino}
-              // icon={<Star className="h-6 w-6 text-primary fill-primary" />}
             />
         )}
 
         {topLiveCasino.length > 0 && (
           <GameSection
-            title="Mejor Casino en Vivo"
+            title="Casino en Vivo"
             games={topLiveGames}
             link={PATHS.liveCasino}
           />
@@ -144,14 +147,13 @@ export const HomePage = ({ categories, address, resultTopGames }) => {
 
         {topCrashGames.length > 0 && (
           <GameSection
-            title="Mejores Juegos de Crash"
+            title="Juegos de Crash"
             games={topCrash}
             link={PATHS.crash}
           />
         )}
         <BetsLogSection betsData={betsData} />
       </div>
-      
     
     </Layout>      
   );

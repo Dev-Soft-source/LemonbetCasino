@@ -10,11 +10,11 @@ const LogoutModal = () => {
   ];
 
   return (
-    <div className="mt-12  bg-[#15171e] flex  justify-center p-4">
+    <div className="mt-12 bg-[#15171e] flex justify-center p-4">
       {/* Main Container */}
-      <div className="w-full max-w-6xl bg-[#1B1C25] rounded-[32px] border border-white/5 flex flex-col md:flex-row overflow-hidden shadow-2xl">
+      <div className="w-full bg-[#1B1C25] rounded-[32px] border border-white/5 flex flex-col md:flex-row overflow-hidden shadow-2xl animate-slide-up">
         {/* Left Sidebar */}
-        <div className="w-full md:w-72 p-8 border-r border-white/5">
+        <div className="w-full md:w-[350px] p-8 border-r border-white/5">
           <div className="flex items-center gap-3 mb-10 cursor-pointer group">
             <div className="bg-[#1B1C25] p-1.5 rounded-full group-hover:scale-110 transition-transform">
               <ChevronLeft size={20} strokeWidth={3} className="text-[#7bff00]" />

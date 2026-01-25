@@ -6,7 +6,7 @@ export default function UsersBetLayout({ betsData }) {
   const [activeTab, setActiveTab] = useState("my"); // renamed setter for clarity
 
   return (
-    <div className="py-5 flex flex-col gap-3 my-5 w-full container bg-[#272726] mx-auto rounded-lg">
+    <div className="flex flex-col gap-3 w-full container bg-[#272726] mx-auto rounded-lg">
       <div className="w-fit p-1 flex gap-2 bg-[var(--grey-700)] rounded-lg px-3">
         <button
           onClick={() => setActiveTab("my")}

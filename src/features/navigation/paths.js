@@ -24,4 +24,7 @@ export const PATHS = {
     gameHistory: "game_history",
     transactions: "transactions",
     search: "/search",
+    provider: "/provider",
+    promotions: "/promotions",
+    promotionDetail: "/promotion/:id",
 };

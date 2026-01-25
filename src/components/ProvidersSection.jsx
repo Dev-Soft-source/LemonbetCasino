@@ -1,11 +1,16 @@
 import React, { useRef, useEffect, useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AppContext } from "../AppContext";
 import { PATHS } from "../features/navigation/paths";
 
 const ProvidersSection = ({ providers }) => {
   const { contextData } = useContext(AppContext);
+  const navigate = useNavigate();
   const scrollContainerRef = useRef(null);
+
+  const handleProviderClick = (provider) => {
+    navigate(`${PATHS.games}?pageName=home&providerName=${encodeURIComponent(provider.name)}`);
+  };
 
   useEffect(() => {
     const scrollContainer = scrollContainerRef.current;
@@ -42,10 +47,10 @@ const ProvidersSection = ({ providers }) => {
   return (
     <section
       data-testid="providers-section"
-      className="px-8 py-2 border-t border-[#3a3a3d]  bg-[#1B1C25] rounded-t-2xl"
+      className="px-3 sm:px-8 py-2 border-t border-[#3a3a3d]  bg-[#1B1C25] rounded-t-2xl"
     >
       <div className="flex items-center justify-between mb-4 mt-5">
-        <p className="text-[28px] font-bold text-white" >
+        <p className="text-[22px] sm:text-[28px] font-bold text-white" >
           Proveedores
         </p>
 
@@ -73,7 +78,8 @@ const ProvidersSection = ({ providers }) => {
             return (
               <div
                 key={index}
-                className="flex-shrink-0 px-6 py-3 mb-2 bg-[#1B1C25] border border-[#3a3a3d] rounded-lg cursor-pointer flex items-center gap-3"
+                onClick={() => handleProviderClick(provider)}
+                className="flex-shrink-0 px-6 py-3 mb-2 bg-[#1B1C25] border border-[#3a3a3d] rounded-lg cursor-pointer flex items-center gap-3 hover:border-[#7bff00] transition-colors"
                 style={{ transition: "border-color 0.3s" }}
               >
                 <img src={imageDataSrc} alt={provider.name} className="w-15 h-10 object-contain" />

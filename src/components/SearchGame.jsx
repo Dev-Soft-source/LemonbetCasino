@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, Search } from 'lucide-react';
+import { ChevronLeft, Search, Filter } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const SearchGame = ({
@@ -14,9 +14,13 @@ const SearchGame = ({
 }) => {
   const [showGameTypes, setShowGameTypes] = useState(false);
   const [showProviders, setShowProviders] = useState(false);
+  const [showMobileFilter, setShowMobileFilter] = useState(false);
+  const [ripple, setRipple] = useState({ x: 0, y: 0, show: false });
   const navigate = useNavigate();
   const gameTypesRef = useRef(null);
   const providersRef = useRef(null);
+  const mobileFilterRef = useRef(null);
+  const searchButtonRef = useRef(null);
 
   const gameTypes = [
     { id: 'all', name: 'Todos los tipos', icon: '/assets/drop-icon2.png', icon1: '/assets/drop-icon1.png' },
@@ -47,20 +51,156 @@ const SearchGame = ({
       if (providersRef.current && !providersRef.current.contains(event.target)) {
         setShowProviders(false);
       }
+      if (mobileFilterRef.current && !mobileFilterRef.current.contains(event.target)) {
+        setShowMobileFilter(false);
+      }
     };
 
-    if (showGameTypes || showProviders) {
+    if (showGameTypes || showProviders || showMobileFilter) {
       document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [showGameTypes, showProviders]);
+  }, [showGameTypes, showProviders, showMobileFilter]);
+
+  const handleSearchClick = (e) => {
+    if (searchButtonRef.current) {
+      const rect = searchButtonRef.current.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      setRipple({ x, y, show: true });
+      
+      setTimeout(() => {
+        setRipple({ x: 0, y: 0, show: false });
+      }, 600);
+    }
+  };
 
   return (
-    <div className="bg-[#1B1C25] rounded-2xl p-4">
-      <div className="flex items-center justify-between mt-4">
+    <div className="bg-[#1B1C25] rounded-2xl sm:p-4">
+      {/* Mobile Layout */}
+      <div className="flex flex-col gap-4 mt-4 lg:hidden">
+        {/* Top Row - Back Button + Title + Filter Icon */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 ml-3 sm:ml-5">
+            <button 
+              onClick={() => navigate(-1)} 
+              className="bg-[#7bff00] p-1.5 rounded-full text-black group-hover:scale-110 transition-transform">
+              <ChevronLeft size={18} strokeWidth={3} />
+            </button>
+            <h2 className="text-xl font-bold text-white">
+              Proveedores
+            </h2>
+          </div>
+          {/* Filter Icon Button */}
+          <button
+            onClick={() => setShowMobileFilter(!showMobileFilter)}
+            className="mr-5 text-white"
+          >
+            <img src="/assets/drop-menu.png" alt="Filter" className="w-7 h-5" />
+          </button>
+        </div>
+
+        {/* Bottom Row - Search Input + BUSCAR Button */}
+        <div className="flex items-center gap-3 px-2 sm:px-5">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-600" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Busquemos un juego"
+              className="pl-10 pr-4 py-2 rounded-2xl h-12 bg-[#15171e] border border-white/3 text-white placeholder-gray-600 focus:outline-none hover:border-white focus:border-[#7bff00] transition-all w-full"
+            />
+          </div>
+          <button
+            ref={searchButtonRef}
+            onClick={handleSearchClick}
+            className="px-4 py-2 rounded-2xl h-10 font-bold text-black transition-all relative overflow-hidden"
+            style={{
+              background: 'linear-gradient(135deg, #b4ec51, #7bff00)',
+            }}
+          >
+            <span className="relative z-10">BUSCAR</span>
+            {ripple.show && (
+              <span
+                className="absolute rounded-full bg-white animate-ripple pointer-events-none"
+                style={{
+                  left: `${ripple.x}px`,
+                  top: `${ripple.y}px`,
+                  transform: 'translate(-50%, -50%)',
+                  zIndex: 1,
+                }}
+              />
+            )}
+          </button>
+        </div>
+
+        {/* Mobile Filter Menu */}
+        {showMobileFilter && (
+          <div ref={mobileFilterRef} className="px-5 pb-4">
+            <div className="bg-[#15171e] rounded-2xl p-4 border border-white/5">
+              {/* Game Types */}
+              <div className="mb-4">
+                <h3 className="text-white font-semibold mb-2">Tipos de juegos</h3>
+                <div className="space-y-2">
+                  {gameTypes.map((type) => (
+                    <button
+                      key={type.id}
+                      onClick={() => {
+                        setSelectedGameType(type.id);
+                        setActiveCategory(type.id === 'all' ? 'all' : type.id);
+                        setShowMobileFilter(false);
+                      }}
+                      className={`w-full flex items-center gap-3 px-4 py-2 rounded-lg text-left transition-all ${
+                        selectedGameType === type.id
+                          ? 'bg-[#8ddb44] text-black'
+                          : 'text-white hover:bg-[#252833]'
+                      }`}
+                    >
+                      {type.id === 'all' && (
+                        <img src={selectedGameType === type.id ? type.icon1 : type.icon} alt={type.name} className="w-5 h-5" />
+                      )}
+                      <span className="text-md font-medium">{type.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {/* Providers */}
+              <div>
+                <h3 className="text-white font-semibold mb-2">Proveedores</h3>
+                <div className="space-y-2">
+                  {providers.map((provider) => (
+                    <button
+                      key={provider.id}
+                      onClick={() => {
+                        setSelectedProvider(provider.id);
+                        setShowMobileFilter(false);
+                      }}
+                      className={`w-full flex items-center gap-3 px-4 py-2 rounded-lg text-left transition-all ${
+                        selectedProvider === provider.id
+                          ? 'bg-[#8ddb44] text-black'
+                          : 'text-white hover:bg-[#252833]'
+                      }`}
+                    >
+                      {provider.id === 'all' && (
+                        <img src={provider.icon} alt={provider.name} className="w-5 h-5" />
+                      )}
+                      <span className="text-md font-medium">{provider.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Desktop Layout */}
+      <div className="hidden lg:flex lg:items-center lg:justify-between gap-4 mt-4">
         {/* Left Side - Back Button + Title */}
         <div className="flex items-center gap-2 ml-5">
           <button 
@@ -74,7 +214,7 @@ const SearchGame = ({
         </div>              
 
         {/* Right Side - Filter Buttons + Search */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-wrap lg:flex-nowrap">
           {/* Game Types Button with Dropdown */}
           <div className="relative" ref={gameTypesRef}>
             <button
