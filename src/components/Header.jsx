@@ -17,9 +17,18 @@ const Header = ({ address }) => {
   const navigate = useNavigate();
   const session = localStorage.getItem("session");
   const isLoggedIn = user && session;
-  useEffect(() => {
-      console.log(ripple);
-  }, [ripple]);
+
+  const formatBalance = (value) => {
+    if (value == null) return "0,00";
+  
+    const num = Number(value);
+    if (isNaN(num)) return "0,00";
+  
+    return num.toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  };
   
   return (
     <header className="fixed top-0 w-screen right-0 z-40 bg-[#1B1C25] h-20 flex items-center justify-between px-6  ">
@@ -87,7 +96,7 @@ const Header = ({ address }) => {
               }
             }}
             className="px-4 py-2 border border-[#7bff00] rounded-full relative overflow-hidden hover:bg-[#c3f397]/10 cursor-pointer">
-            <span className="relative z-10 text-[#7bff00]">5000.00</span>
+            <span className="relative z-10 text-[#7bff00]">{formatBalance(user.balance)}</span>
             <span className="relative z-10 text-white ml-2">ARS</span>
             {balanceRipple.show && (
               <span
