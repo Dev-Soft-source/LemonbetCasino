@@ -130,7 +130,7 @@ const HeroBanner = () => {
 
   return (
     <div
-      className="relative mt-2 md:mt-4 h-[200px] border-t w-full border-b border-[#3a3a3d] sm:h-[250px] md:h-[400px] overflow-hidden bg-[#a3a3a3] rounded-2xl font-sans group"
+      className="relative mt-2 md:mt-4 h-[200px] border-t w-full border-b border-[#3a3a3d] sm:h-[250px] md:h-[400px] overflow-hidden  rounded-2xl font-sans group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
