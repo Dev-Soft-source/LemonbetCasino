@@ -170,12 +170,10 @@ export const ProviderGamePage = ({ address }) => {
     </div>
   );
 
-  console.log(games);
-
   return (
     <Layout address={address}>
       <main>
-        <section className="mx-auto px-2 sm:px-4 mt-6">
+      <div className="bg-[#1B1C25] sm:mt-4 rounded-2xl border border-white/5">
           <SearchGame
             title="Tragamonedas"
             searchQuery={searchQuery}
@@ -189,12 +187,12 @@ export const ProviderGamePage = ({ address }) => {
             pagename={pageName}
           />
           <div className="flex items-center gap-3 mb-4">
-            {providerImage && <img src={providerImage} className="h-12 w-12 " alt={providerName} />}
-            <h2 className="text-[24px] sm:text-[30px] font-bold -ml-2 sm:-ml-0">{providerName}</h2>
+            {providerImage && <img src={providerImage} className="h-12 w-12 ml-2 sm:ml-4" alt={providerName} />}
+            <h2 className="text-[24px] sm:text-[30px] font-bold ">{providerName}</h2>
             {loading && <Spinner />}
           </div>
 
-          <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-11 gap-2 sm:gap-4">
+          <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-11 gap-2 sm:gap-4 px-2 sm:px-4">
             {games.map((game, index) => (
                 <div
                     key={`${selectedCategory?.id}-${game.id}`}
@@ -214,7 +212,7 @@ export const ProviderGamePage = ({ address }) => {
             onClose={handleCloseModal}
             onLoginSuccess={handleLoginSuccess}
           />
-        </section>
+        </div>
       </main>
     </Layout>
   );
