@@ -188,7 +188,7 @@ export const ProviderGamePage = ({ address }) => {
           />
           <div className="flex items-center gap-3 mb-4">
             {providerImage && <img src={providerImage} className="h-12 w-12 ml-2 sm:ml-4" alt={providerName} />}
-            <h2 className="text-[24px] sm:text-[30px] font-bold ">{providerName}</h2>
+            <h2 className="text-[24px] sm:text-[30px] font-bold pl-2 ">{providerName}</h2>
             {loading && <Spinner />}
           </div>
 
