@@ -10,17 +10,17 @@ const PromotionPage = () => {
   const promotions = [
     {
       id: 1,
-      image: '/assets/promotion/promo-banner.webp',
+      image: '/assets/Promotion/promo-banner.webp',
       label: 'Bote',
     },
     {
       id: 2,
-      image: '/assets/promotion/promo-banner-1.webp',
+      image: '/assets/Promotion/promo-banner-1.webp',
       label: 'Premios diarios',
     },
     {
       id: 3,
-      image: '/assets/promotion/promo-banner-2.png',
+      image: '/assets/Promotion/promo-banner-2.png',
       label: 'Cashback semanal',
     }
   ];
