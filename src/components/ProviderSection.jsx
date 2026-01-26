@@ -6,6 +6,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useGames } from './../features/games/useGames';
 import { AppContext } from './../AppContext';
 import { enqueueSnackbar } from 'notistack';
+import LoginModal from './modal/LoginModal';
 
 export const ProviderSection = ({ title, games, icon, link }) => {
   const [selectedGame, setSelectedGame] = useState(null);
@@ -33,7 +34,8 @@ export const ProviderSection = ({ title, games, icon, link }) => {
           return;
         }
         startGameSession(game.id);
-        navigate(`${PATHS.launchGame}?internalId=${game.id}`);
+        const gameTitle = encodeURIComponent(game.title || game.name || 'Game');
+        navigate(`${PATHS.launchGame}?internalId=${game.id}&gameName=${gameTitle}`);
     }else if(user && !session){
         window.location.reload();
     }else{
@@ -45,6 +47,18 @@ export const ProviderSection = ({ title, games, icon, link }) => {
   const handleCloseModal = () => {
     setIsGameModalOpen(false);
     setTimeout(() => setSelectedGame(null), 200);
+  };
+
+  const handleLoginSuccess = () => {
+    // After successful login, launch the selected game
+    if (selectedGame) {
+      const session = localStorage.getItem("session");
+      if (session) {
+        startGameSession(selectedGame.id);
+        const gameTitle = encodeURIComponent(selectedGame.title || selectedGame.name || 'Game');
+        navigate(`${PATHS.launchGame}?internalId=${selectedGame.id}&gameName=${gameTitle}`);
+      }
+    }
   }; 
 
   const handleMouseDown = (e) => {
@@ -119,6 +133,11 @@ export const ProviderSection = ({ title, games, icon, link }) => {
         </div>
       </div>
       
+      <LoginModal 
+        isOpen={isGameModalOpen} 
+        onClose={handleCloseModal}
+        onLoginSuccess={handleLoginSuccess}
+      />
     </section>    
   );
 };

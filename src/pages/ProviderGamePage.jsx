@@ -8,6 +8,8 @@ import { AppContext } from "./../AppContext";
 import { Layout } from "./../components/Layout";
 import { callApiService, callApi } from "./../utils/Utils";
 import GameCard from "../components/GameCard";
+import LoginModal from "../components/modal/LoginModal";
+import SearchGame from "../components/SearchGame";
 
 export const ProviderGamePage = ({ address }) => {
   const { user } = useUser();
@@ -25,6 +27,10 @@ export const ProviderGamePage = ({ address }) => {
 
   const [selectedGame, setSelectedGame] = useState(null);
   const [isGameModalOpen, setIsGameModalOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [selectedGameType, setSelectedGameType] = useState('all');
+  const [selectedProvider, setSelectedProvider] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const pageCurrent = useRef(0);
   const loadMoreInterval = useRef(null);
@@ -127,7 +133,8 @@ export const ProviderGamePage = ({ address }) => {
     const session = localStorage.getItem("session");
     if (user && session) {
       startGameSession(game.id);
-      navigate(`${PATHS.launchGame}?internalId=${game.id}`);
+      const gameTitle = encodeURIComponent(game.title || game.name || 'Game');
+      navigate(`${PATHS.launchGame}?internalId=${game.id}&gameName=${gameTitle}`);
       return;
     }
 
@@ -145,6 +152,18 @@ export const ProviderGamePage = ({ address }) => {
     setTimeout(() => setSelectedGame(null), 300);
   };
 
+  const handleLoginSuccess = () => {
+    // After successful login, launch the selected game
+    if (selectedGame) {
+      const session = localStorage.getItem("session");
+      if (session) {
+        startGameSession(selectedGame.id);
+        const gameTitle = encodeURIComponent(selectedGame.title || selectedGame.name || 'Game');
+        navigate(`${PATHS.launchGame}?internalId=${selectedGame.id}&gameName=${gameTitle}`);
+      }
+    }
+  };
+
   const Spinner = () => (
     <div className="flex items-center justify-center">
       <div className="w-7 h-7 border-4 border-gray-200 border-t-gray-700 rounded-full animate-spin" />
@@ -157,6 +176,18 @@ export const ProviderGamePage = ({ address }) => {
     <Layout address={address}>
       <main>
         <section className="mx-auto px-2 sm:px-4 mt-6">
+          <SearchGame
+            title="Tragamonedas"
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            selectedGameType={selectedGameType}
+            setSelectedGameType={setSelectedGameType}
+            selectedProvider={selectedProvider}
+            setSelectedProvider={setSelectedProvider}
+            setActiveCategory={setActiveCategory}
+            categories={categories}
+            pagename={pageName}
+          />
           <div className="flex items-center gap-3 mb-4">
             {providerImage && <img src={providerImage} className="h-12 w-12 " alt={providerName} />}
             <h2 className="text-[24px] sm:text-[30px] font-bold -ml-2 sm:-ml-0">{providerName}</h2>
@@ -178,11 +209,11 @@ export const ProviderGamePage = ({ address }) => {
             ))}
           </div>
 
-          {/* <GameModal
-            game={selectedGame}
-            open={isGameModalOpen}
-            onOpenChange={handleCloseModal}
-          /> */}
+          <LoginModal 
+            isOpen={isGameModalOpen} 
+            onClose={handleCloseModal}
+            onLoginSuccess={handleLoginSuccess}
+          />
         </section>
       </main>
     </Layout>

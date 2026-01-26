@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { X, Eye, EyeOff, ChevronLeft } from "lucide-react";
 import { useUser } from "./../../features/user/useUser";
 
-const LoginModal = ({ isOpen, onClose }) => {
+const LoginModal = ({ isOpen, onClose, onLoginSuccess }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const modalRef = useRef(null);
@@ -23,7 +23,13 @@ const LoginModal = ({ isOpen, onClose }) => {
 
     // call logIn, and close dialog only on success
     logIn(username, password, () => {
-      startClose();
+      // Wait a bit for session to be set in localStorage
+      setTimeout(() => {
+        if (onLoginSuccess) {
+          onLoginSuccess();
+        }
+        startClose();
+      }, 100);
     });
   };
 
@@ -61,8 +67,6 @@ const LoginModal = ({ isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-end md:items-center justify-end md:justify-center p-0 md:p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={handleBackdropClick} />
-
-      
 
       {/* MAIN CONTAINER */}
       <div 
@@ -156,7 +160,7 @@ const LoginModal = ({ isOpen, onClose }) => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors mr-0 md:mr-4"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors mr-0 sm:mr-8"
               >
                 {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
               </button>

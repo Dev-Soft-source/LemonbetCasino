@@ -4,6 +4,33 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 const bannerSlides = [
   {
     id: 1,
+    title: "",
+    subtitle: "",
+    buttonText: "",
+    image:
+      "/assets/banner/desktop-slider-1.png",
+    leagues: ["⚽", "🏆", "⚡", "🎯"],
+  },
+  {
+    id: 2,
+    title: "",
+    subtitle: "",
+    buttonText: "",
+    image:
+      "/assets/banner/desktop-slider-2.png",
+    leagues: ["⚽", "🏆", "⚡", "🎯"],
+  },
+  {
+    id: 3,
+    title: "",
+    subtitle: "",
+    buttonText: "",
+    image:
+      "/assets/banner/desktop-slider-3.png",
+    leagues: ["⚽", "🏆", "⚡", "🎯"],
+  },
+  {
+    id: 4,
     title: "SEASON STARTED!",
     subtitle: "Catch the best European matches",
     buttonText: "BET AND WIN BIG!",
@@ -12,7 +39,7 @@ const bannerSlides = [
     leagues: ["⚽", "🏆", "⚡", "🎯"],
   },
   {
-    id: 2,
+    id: 5,
     title: "LIVE BETTING!",
     subtitle: "Bet on live matches now",
     buttonText: "JOIN THE ACTION!",
@@ -21,7 +48,7 @@ const bannerSlides = [
     leagues: ["🏅", "⭐", "💫", "🔥"],
   },
   {
-    id: 3,
+    id: 6,
     title: "CHAMPIONS LEAGUE!",
     subtitle: "Watch the biggest games",
     buttonText: "BET NOW!",
@@ -30,7 +57,7 @@ const bannerSlides = [
     leagues: ["🎪", "🎨", "🌟", "✨"],
   },
   {
-    id: 4,
+    id: 7,
     title: "PREMIER LEAGUE!",
     subtitle: "Top English football action",
     buttonText: "PLACE YOUR BET!",
@@ -39,7 +66,7 @@ const bannerSlides = [
     leagues: ["👑", "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "⚡", "🎭"],
   },
   {
-    id: 5,
+    id: 8,
     title: "LA LIGA FEVER!",
     subtitle: "Spanish football excellence",
     buttonText: "START BETTING!",
@@ -48,7 +75,7 @@ const bannerSlides = [
     leagues: ["🇪🇸", "⭐", "🎯", "🏆"],
   },
   {
-    id: 6,
+    id: 9,
     title: "BUNDESLIGA ACTION!",
     subtitle: "German football at its best",
     buttonText: "BET TODAY!",
@@ -103,7 +130,7 @@ const HeroBanner = () => {
 
   return (
     <div
-      className="relative mt-2 md:mt-4 h-[300px] border-t w-full border-b border-[#3a3a3d] sm:h-[350px] md:h-[400px] overflow-hidden bg-[#111] rounded-2xl font-sans group"
+      className="relative mt-2 md:mt-4 h-[200px] border-t w-full border-b border-[#3a3a3d] sm:h-[250px] md:h-[400px] overflow-hidden bg-[#111] rounded-2xl font-sans group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -142,15 +169,20 @@ const HeroBanner = () => {
                     {slide.title}
                   </h1>
                 </div>
-                <button
-                  className="px-6 sm:px-8 md:px-12 py-3 md:py-4 rounded-full text-black font-black text-xs sm:text-base md:text-lg uppercase tracking-wider transition-all hover:scale-105 active:scale-95"
-                  style={{
-                    background: "linear-gradient(to bottom, #b4ec51, #7dbb00)",
-                    boxShadow: "0 4px 0px #5a8500, 0 10px 20px rgba(0,0,0,0.3)",
-                  }}
-                >
-                  {slide.buttonText}
-                </button>
+                {
+                  slide.buttonText && (
+                    <button
+                      className="px-6 sm:px-8 md:px-12 py-3 md:py-4 rounded-full text-black font-black text-xs sm:text-base md:text-lg uppercase tracking-wider transition-all hover:scale-105 active:scale-95"
+                      style={{
+                        background: "linear-gradient(to bottom, #b4ec51, #7dbb00)",
+                        boxShadow: "0 4px 0px #5a8500, 0 10px 20px rgba(0,0,0,0.3)",
+                      }}
+                    >
+                      {slide.buttonText}
+                    </button>
+                  )
+                }
+                
               </div>
             </div>
           </div>
@@ -160,15 +192,15 @@ const HeroBanner = () => {
 
       <button
         onClick={handlePrev}
-        className="absolute left-1 md:left-1 top-1/2 -translate-y-1/2 z-40 text-white/30 hover:text-white transition-opacity hidden md:block"
+        className="absolute left-1 top-1/2 -translate-y-1/2 z-40 text-white/30 hover:text-white transition-opacity "
       >
-        <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2} />
+        <ChevronLeft className="w-8 h-8 md:w-10 hover:bg-white/30 rounded-full p-2" strokeWidth={2} />
       </button>
       <button
         onClick={handleNext}
-        className="absolute right-1 md:right-2 top-1/2 -translate-y-1/2 z-40 text-white/30 hover:text-white transition-opacity hidden md:block"
+        className="absolute right-1 top-1/2 -translate-y-1/2 z-40 text-white/30 hover:text-white transition-opacity  "
       >
-        <ChevronRight className="w-8 h-8 md:w-10 md:h-10" strokeWidth={2} />
+        <ChevronRight className="w-8 h-8 md:w-10 hover:bg-white/30 rounded-full p-2" strokeWidth={2} />
       </button>
 
 
@@ -179,7 +211,7 @@ const HeroBanner = () => {
             onClick={() => setCurrentSlide(index)}
             className={`h-1.5 md:h-2 rounded-full transition-all duration-300 ${
               index === currentSlide
-                ? "bg-[#7bff00] w-6 md:w-8 shadow-[0_0_10px_#7bff00]"
+                ? "bg-[#edeeec] w-6 md:w-8 shadow-[0_0_10px_#7bff00]"
                 : "bg-white/30 w-1.5 md:w-2"
             }`}
           />

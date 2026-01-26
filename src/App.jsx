@@ -1,7 +1,7 @@
 import React, {useState, useRef, useEffect, useContext} from "react";
 import { Routes, Route } from "react-router-dom";
 import { HomePage } from "./pages/HomePage";
-import SportPage from "./pages/SportPage";
+import { SportPage } from "./pages/SportPage";
 import CasinoPage from "./pages/CasinoPage";
 import LiveCasinoPage from "./pages/LiveCasinoPage";
 import CrashPage from "./pages/CrashPage";
@@ -9,6 +9,10 @@ import ProviderPage from "./pages/ProviderPage";
 import {ProviderGamePage} from "./pages/ProviderGamePage";
 import PromotionPage from "./pages/PromotionPage";
 import PromotionDetailPage from "./pages/PromotionDetailPage";
+import SubPages from "./pages/SubPages";
+import GameLunchPage from "./pages/GameLunchPage";
+import SearchPage from "./pages/SearchPage";
+import SimplePage from "./pages/SimplePage";
 import { AppContext } from "./AppContext";
 import { callApi } from "./utils/Utils";
 import { PATHS } from "./features/navigation/paths";
@@ -111,14 +115,21 @@ function App() {
     <div className="App">
       <Routes>
         <Route path={PATHS.home} element={<HomePage categories={categories} address={address} resultTopGames={resultTopGames} />} />
-        <Route path={PATHS.sport} element={<SportPage /> }/>
-        <Route path={PATHS.casino} element={<CasinoPage categories={categories} games={groupedCasinoGames} />}/>
-        <Route path={PATHS.liveCasino} element={<LiveCasinoPage categories={liveCasinoCategories} games={groupedLiveCasinoGames} />}/>
-        <Route path={PATHS.crash} element={<CrashPage categories={crashGamesCategories} games={groupedCrashGames} />}/>
-        <Route path={PATHS.provider} element={<ProviderPage categories={categories} />}/>
+        <Route path={PATHS.sport} element={<SportPage address={address} /> }/>
+        <Route path={PATHS.casino} element={<CasinoPage categories={categories} games={groupedCasinoGames} address={address} />}/>
+        <Route path={PATHS.liveCasino} element={<LiveCasinoPage categories={liveCasinoCategories} games={groupedLiveCasinoGames} address={address} />}/>
+        <Route path={PATHS.crash} element={<CrashPage categories={crashGamesCategories} games={groupedCrashGames} address={address} />}/>
+        <Route path={PATHS.provider} element={<ProviderPage categories={categories} address={address} />}/>
         <Route path={PATHS.games} element={<ProviderGamePage address={address} />}/>
-        <Route path={PATHS.promotions} element={<PromotionPage />}/>
-        <Route path={PATHS.promotionDetail} element={<PromotionDetailPage />}/>
+        <Route path={PATHS.promotions} element={<PromotionPage address={address} />}/>
+        <Route path={PATHS.promotionDetail} element={<PromotionDetailPage address={address} />}/>
+        <Route path={PATHS.launchGame} element={<GameLunchPage address={address} />}/>
+        <Route path={PATHS.search} element={<SearchPage address={address} />}/>
+        <Route path={PATHS.simplePage} element={<SimplePage address={address} />}/>
+        <Route path={PATHS.jokers} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="joker" address={address} />}/>
+        <Route path={PATHS.megaways} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="megaways" address={address} />}/>
+        <Route path={PATHS.ruletas} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="roulette" address={address} />}/>
+        <Route path={PATHS.hot} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="hot" address={address} />}/>
         <Route
           path="/logout"
           element={

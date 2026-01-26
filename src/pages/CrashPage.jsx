@@ -26,6 +26,8 @@ const CrashPage = ({ categories, games }) => {
             selectedProvider={selectedProvider}
             setSelectedProvider={setSelectedProvider}
             setActiveCategory={setActiveCategory}
+            categories={categories}
+            pagename="arcade"
           />
 
           {games?.map((group, index) => {

@@ -1,9 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { Layout } from '../components/Layout';
-import { Dice6, Trophy, Sparkles, Filter, Users } from 'lucide-react';
 import { AppContext } from "./../AppContext";
-import { GameSection } from '../components/GameSection';
-import { callApi } from "./../utils/Utils";
 import SearchGame from '../components/SearchGame';
 import { ProviderSection } from '../components/ProviderSection';
 
@@ -26,6 +23,8 @@ const CasinoPage = ({ categories, games }) => {
             selectedProvider={selectedProvider}
             setSelectedProvider={setSelectedProvider}
             setActiveCategory={setActiveCategory}
+            categories={categories}
+            pagename="home"
           />
 
           {games?.map((group, index) => {

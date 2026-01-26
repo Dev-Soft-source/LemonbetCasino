@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { Home, Trophy, Box, Rocket, Disc, Gamepad2, Gift, Zap } from "lucide-react";
 import { Link, useLocation } from "react-router-dom"; // Added useLocation
 import { PATHS } from "../features/navigation/paths";
 

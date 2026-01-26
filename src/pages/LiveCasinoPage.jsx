@@ -26,6 +26,8 @@ const LiveCasinoPage = ({ categories, games }) => {
             selectedProvider={selectedProvider}
             setSelectedProvider={setSelectedProvider}
             setActiveCategory={setActiveCategory}
+            categories={categories}
+            pagename="livecasino"
           />
 
           {games?.map((group, index) => {

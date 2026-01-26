@@ -27,4 +27,5 @@ export const PATHS = {
     provider: "/provider",
     promotions: "/promotions",
     promotionDetail: "/promotion/:id",
+    simplePage: "/simple-page",
 };

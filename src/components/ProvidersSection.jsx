@@ -79,7 +79,7 @@ const ProvidersSection = ({ providers }) => {
               <div
                 key={index}
                 onClick={() => handleProviderClick(provider)}
-                className="flex-shrink-0 px-6 py-3 mb-2 bg-[#1B1C25] border border-[#3a3a3d] rounded-lg cursor-pointer flex items-center gap-3 hover:border-[#7bff00] transition-colors"
+                className="flex-shrink-0 px-6 py-3 mb-2 bg-[#1B1C25] border border-[#3a3a3d] rounded-lg cursor-pointer flex items-center gap-3 "
                 style={{ transition: "border-color 0.3s" }}
               >
                 <img src={imageDataSrc} alt={provider.name} className="w-15 h-10 object-contain" />

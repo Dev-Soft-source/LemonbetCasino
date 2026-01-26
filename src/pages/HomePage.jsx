@@ -117,7 +117,7 @@ export const HomePage = ({ categories, address, resultTopGames }) => {
     }
   }, [topGames, topLiveCasino, topCrashGames]);
   return (
-    <Layout >
+    <Layout address={address}>
       <HeroBanner />
 
       <GameCategories />

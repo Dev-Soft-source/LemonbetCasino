@@ -7,38 +7,53 @@ import Sidebar from "./Sidebar";
 
 export const NAV_ITEMS = [
   {
-    icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910156/home_riujsl.png",
+    icon: {
+      active: "/assets/sidebar/home_c.png",
+      inactive: "/assets/sidebar/home_w.png"
+    },
     label: "Home",
     path: PATHS.home,
   },
   {
-    icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/download_qpkals.png",
+    icon: {
+      active: "/assets/sidebar/sport_c.png",
+      inactive: "/assets/sidebar/sport_w.png"
+    },
     label: "Sport",
     path: PATHS.sport,
   },
   {
-    icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/routlie_fksolv.png",
+    icon: {
+      active: "/assets/sidebar/slots_c.png",
+      inactive: "/assets/sidebar/slots_w.png"
+    },
     label: "Casino",
     path: PATHS.casino,
   },
   {
-    icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/slots_ypdyp6.png",
+    icon: {
+      active: "/assets/sidebar/routlie_c.png",
+      inactive: "/assets/sidebar/routlie_w.png"
+    },
     label: "Slots",
-    path: PATHS.slots,
+    path: PATHS.liveCasino,
   },
   {
-    icon: "https://res.cloudinary.com/dlqirm28c/image/upload/v1768910155/fast_lup4dn.png",
+    icon: {
+      active: "/assets/sidebar/fast_c.png",
+      inactive: "/assets/sidebar/fast_w.png"
+    },
     label: "Fast Games",
-    path: PATHS.games,
+    path: PATHS.crash,
   },
 ];
 
-export const Layout = ({ children }) => {
+export const Layout = ({ children, address }) => {
   const location = useLocation();
 
   return (
     <div className="min-h-screen bg-[#15171e] flex flex-col">
-      <Header />
+      <Header address={address} />
 
       <div className="flex flex-1 relative">
         {/* DESKTOP SIDEBAR */}
@@ -65,34 +80,17 @@ export const Layout = ({ children }) => {
               <Link
                 to={item.path}
                 key={index}
-                className={`flex flex-col items-center gap-1 transition-all duration-300 ${
-                  isActive ? "scale-110" : "opacity-60"
+                className={`p-3 rounded-2xl border-2 flex items-center justify-center transition-all ${
+                  isActive
+                    ? "border-[#7bff00] text-[#7bff00] shadow-[0_0_15px_rgba(123,255,0,0.2)]"
+                    : "border-[#2a2d37] text-gray-500 hover:border-gray-600"
                 }`}
               >
-                <div
-                  className={`p-2 rounded-xl border-2 transition-all ${
-                    isActive
-                      ? "border-[#7bff00] shadow-[0_0_10px_rgba(123,255,0,0.2)]"
-                      : "border-transparent"
-                  }`}
-                >
-                  <img
-                    src={item.icon}
-                    alt={item.label}
-                    className={`w-6 h-6 transition-all ${
-                      isActive
-                        ? "brightness-0 invert sepia saturate-[500%] hue-rotate-[75deg]"
-                        : "brightness-0 invert contrast-75"
-                    }`}
-                  />
-                </div>
-                <span
-                  className={`text-[10px] font-bold tracking-tight ${
-                    isActive ? "text-[#7bff00]" : "text-gray-500"
-                  }`}
-                >
-                  {item.label}
-                </span>
+                <img
+                  src={isActive ? item.icon.active : item.icon.inactive}
+                  alt={item.label}
+                  className="w-8 h-8"
+                />
               </Link>
             );
           })}
