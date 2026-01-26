@@ -12,7 +12,7 @@ const PromotionDetailPage = () => {
   const promotionData = {
     1: {
       title: 'Bote',
-      image: '/assets/promotion/promo-banner.webp',
+      image: '/assets/Promotion/promo-banner.webp',
       terms: [
         'La oferta del jackpot ofrece a los jugadores la oportunidad de ganar grandes premios al jugar juegos elegibles.',
         'Cada apuesta contribuye a la posibilidad de ganar el jackpot.',
@@ -24,7 +24,7 @@ const PromotionDetailPage = () => {
     },
     2: {
       title: 'Premios diarios',
-      image: '/assets/promotion/promo-banner-1.webp',
+      image: '/assets/Promotion/promo-banner-1.webp',
       terms: [
         'La función de premios diarios recompensa a los jugadores con bonos diarios según su actividad de juego.',
         'Los jugadores elegibles reciben recompensas como créditos de bonificación, giros gratis o reembolsos.',
@@ -36,7 +36,7 @@ const PromotionDetailPage = () => {
     },
     3: {
       title: 'Cashback semanal',
-      image: '/assets/promotion/promo-banner-2.png',
+      image: '/assets/Promotion/promo-banner-2.png',
       terms: [
         'Período de promoción: del 1 de junio al 31 de agosto de 2025.',
         'Cashback aumentado del 15% en todas las pérdidas en tragamonedas.',
