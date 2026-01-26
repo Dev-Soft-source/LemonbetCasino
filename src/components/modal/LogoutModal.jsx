@@ -28,7 +28,7 @@ const LogoutModal = () => {
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
 
   const { user, logOut, changePassword, isChangePasswordLoading } = useUser();
-  
+ 
   const nombreInputRef = useRef(null);
   const apellidoInputRef = useRef(null);
   const correoInputRef = useRef(null);
@@ -40,6 +40,10 @@ const LogoutModal = () => {
     { id: "CERRAR SESIÓN", icon: <LogOut size={18} />, label: "CERRAR SESIÓN" },
   ];
   
+  useEffect(() => {
+    setUsername(user?.username);
+  }, [user]);
+
   const generateSecurePassword = () => {
     const length = 16;
     const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
@@ -101,6 +105,18 @@ const LogoutModal = () => {
       setShowNewPassword(false);
       setShowRepeatPassword(false);
     });
+  };
+
+  const formatBalance = (value) => {
+    if (value == null) return "0,00";
+  
+    const num = Number(value);
+    if (isNaN(num)) return "0,00";
+    
+    return new Intl.NumberFormat("de-DE", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(Number(num));
   };
 
   return (
@@ -194,7 +210,7 @@ const LogoutModal = () => {
               <div className="flex h-15 flex-col justify-center w-full bg-[#13151b] border border-white/10 rounded-2xl px-4 py-2 font-bold">
                 <span className="text-gray-600 text-xs font-bold">Saldo:</span>
                 <div>
-                  <span className="text-[#7bff00]">5000.00</span>
+                  <span className="text-[#7bff00]">{formatBalance(user?.balance)}</span>
                   <span className="text-white ml-2">ARS</span>
                 </div>
                 
