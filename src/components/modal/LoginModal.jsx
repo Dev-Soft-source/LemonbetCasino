@@ -66,7 +66,7 @@ const LoginModal = ({ isOpen, onClose, onLoginSuccess }) => {
 
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-end md:items-center justify-end md:justify-center p-0 md:p-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={handleBackdropClick} />
+      <div className="absolute inset-0 bg-black/60" onClick={handleBackdropClick} />
 
       {/* MAIN CONTAINER */}
       <div 

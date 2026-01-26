@@ -120,7 +120,7 @@ export const SupportModal = ({ address, close }) => {
                     {/* WhatsApp */}
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                         <Stack direction="row" alignItems="center" spacing={1.5}>
-                            <Box component="img" src="/assets/img/support/whatsapp.png" sx={{ width: 25 }} />
+                            <Box component="img" src="/assets/images/support/whatsapp.png" sx={{ width: 25 }} />
                             <Typography color="#FFFFFF">
                                 Whatsapp: {address.support_whatsapp}
                             </Typography>
@@ -144,7 +144,7 @@ export const SupportModal = ({ address, close }) => {
                     {/* Telegram */}
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                         <Stack direction="row" alignItems="center" spacing={1.5}>
-                            <Box component="img" src="/assets/img/support/telegram.png" sx={{ width: 25 }} />
+                            <Box component="img" src="/assets/images/support/telegram.png" sx={{ width: 25 }} />
                             <Typography color="#FFFFFF">
                                 Telegram: {address.support_telegram}
                             </Typography>
@@ -168,7 +168,7 @@ export const SupportModal = ({ address, close }) => {
                     {/* Email */}
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                         <Stack direction="row" alignItems="center" spacing={1.5}>
-                            <Box component="img" src="/assets/img/support/email.png" sx={{ width: 25 }} />
+                            <Box component="img" src="/assets/images/support/email.png" sx={{ width: 25 }} />
                             <Typography color="#FFFFFF">
                                 Email: {address.support_email}
                             </Typography>
