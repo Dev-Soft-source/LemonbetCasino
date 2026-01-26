@@ -75,15 +75,15 @@ const LoginModal = ({ isOpen, onClose, onLoginSuccess }) => {
         tabIndex={-1}
       >   
         <div className="md:hidden w-full flex items-center px-4 py-4 z-20 bg-transparent">
-          <button
-            onClick={onClose}
+        <button
+          onClick={onClose}
             className="bg-[#7bff00] p-2 rounded-full text-black hover:scale-110 transition-transform"
-          >
+        >
             <ChevronLeft size={18} strokeWidth={3} />
-          </button>
+        </button>
           <span className="text-white text-lg font-semibold pl-2 ">Entrar</span>
           <div className="w-full" /> {/* Spacer for centering */}
-          
+
         </div>
         <hr className="w-full border-white/20 mb-2 md:hidden" />
         {/* LEFT PANEL - Character with Vertical Gradient (Shorter, Centered) */}
@@ -115,7 +115,7 @@ const LoginModal = ({ isOpen, onClose, onLoginSuccess }) => {
               />
               <span className="h-12 w-px bg-gray-500/40"/>
               <span className="text-white text-md md:text-lg mt-2 font-medium">Entrar</span>
-            </div>
+        </div>
 
             <button
               onClick={onClose}
@@ -168,13 +168,13 @@ const LoginModal = ({ isOpen, onClose, onLoginSuccess }) => {
 
             <div className="relative md:-mr-10 md:px-8">
               {/* LOGIN BUTTON */}
-              <button 
-                type="submit"
+            <button
+              type="submit"
                 disabled={isLogInLoading}
                 className="w-full py-3 md:py-2 mt-4 bg-gradient-to-r from-[#7bff00] to-[#ffeb3b] text-black font-black rounded-xl uppercase tracking-wider hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_4px_15px_rgba(123,255,0,0.3)] disabled:opacity-50 disabled:cursor-not-allowed"
-              >
+            >
                 {isLogInLoading ? 'CARGANDO...' : 'ENTRAR'}
-              </button>
+            </button>
             </div>            
           </form>
         </div>

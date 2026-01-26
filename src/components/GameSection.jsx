@@ -135,7 +135,7 @@ export const GameSection = ({ title, games, icon, link }) => {
             <p className="text-[22px] sm:text-[28px] font-bold text-white" >
               {title}
             </p>
-          
+
           <Link
             to={gamePath ? gamePath : PATHS.provider}
             data-testid="providers-show-all"
@@ -165,10 +165,10 @@ export const GameSection = ({ title, games, icon, link }) => {
               data-testid={`live-game-${index}`}
               className="group cursor-pointer relative flex-shrink-0"
             >
-              <GameCard
-                key={game.id}
-                game={game} 
-                onClick={handleGameClick} />
+            <GameCard
+             key={game.id} 
+             game={game} 
+             onClick={handleGameClick} />
             </div>
           ))}
         </div>

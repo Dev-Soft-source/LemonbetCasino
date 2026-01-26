@@ -130,7 +130,7 @@ const HeroBanner = () => {
 
   return (
     <div
-      className="relative mt-2 md:mt-4 h-[200px] border-t w-full border-b border-[#3a3a3d] sm:h-[250px] md:h-[400px] overflow-hidden bg-[#111] rounded-2xl font-sans group"
+      className="relative mt-2 md:mt-4 h-[200px] border-t w-full border-b border-[#3a3a3d] sm:h-[250px] md:h-[400px] overflow-hidden bg-[#a3a3a3] rounded-2xl font-sans group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -155,7 +155,6 @@ const HeroBanner = () => {
                 className="w-full h-full object-cover object-center md:object-right opacity-80"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 md:via-black/40 to-transparent" />
             </div>
 
             {/* Content Overlay */}
