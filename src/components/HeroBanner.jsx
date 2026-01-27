@@ -191,19 +191,19 @@ const HeroBanner = () => {
 
       <button
         onClick={handlePrev}
-        className="absolute left-1 top-1/2 -translate-y-1/2 z-40 text-white/30 hover:text-white transition-opacity "
+        className="absolute left-1 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-opacity "
       >
         <ChevronLeft className="w-8 h-8 md:w-10 hover:bg-white/30 rounded-full p-2" strokeWidth={2} />
       </button>
       <button
         onClick={handleNext}
-        className="absolute right-1 top-1/2 -translate-y-1/2 z-40 text-white/30 hover:text-white transition-opacity  "
+        className="absolute right-1 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-opacity  "
       >
         <ChevronRight className="w-8 h-8 md:w-10 hover:bg-white/30 rounded-full p-2" strokeWidth={2} />
       </button>
 
 
-      <div className="absolute bottom-4 md:bottom-8 left-1/2 -translate-x-1/2 flex gap-2 md:gap-3 z-40">
+      <div className="absolute bottom-4 md:bottom-8 left-1/2 -translate-x-1/2 flex gap-2 md:gap-3">
         {bannerSlides.map((_, index) => (
           <button
             key={index}
