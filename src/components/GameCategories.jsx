@@ -10,15 +10,15 @@ const categories = [
     path: PATHS.sport,
   },
   {
-    title: "Casino",
-    subtitle: "Games",
-    image: "/assets/images/slot.png",
-    path: PATHS.casino,
-  },
-  {
     title: "Live",
     subtitle: "Casino",
     image: "/assets/images/live.png",
+    path: PATHS.casino,
+  },
+  {
+    title: "Casino",
+    subtitle: "Games",
+    image: "/assets/images/slot.png",
     path: PATHS.liveCasino,
   },
   
