@@ -30,6 +30,8 @@ export const GameSection = ({ title, games, icon, link }) => {
       setGamePath(PATHS.liveCasino);
     }else if(title === "Juegos de Crash"){
       setGamePath(PATHS.crash);
+    }else if(title === "Juegos Más Calientes"){
+      setGamePath(PATHS.casino);
     }
   }, [title]);
 

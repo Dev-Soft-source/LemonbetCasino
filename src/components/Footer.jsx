@@ -2,8 +2,14 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { PATHS } from "../features/navigation/paths";
 
-const Footer = () => {
+const Footer = ({ onlySlots }) => {
   const navigate = useNavigate();
+  const navLinks1 = [
+    "Inicio",
+    "Casino",
+    "Simple Page",
+  ];
+
   const navLinks = [
     "Inicio",
     "Deportes",
@@ -36,7 +42,7 @@ const Footer = () => {
     >
       {/* Navigation Links - flex-wrap allows links to flow to next line on mobile */}
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-4 mb-8 px-4">
-        {navLinks.map((link, index) => (
+        {(onlySlots ? navLinks1 : navLinks).map((link, index) => (
           <React.Fragment key={index}>
           <button
             onClick={() => handleLinkClick(link)}

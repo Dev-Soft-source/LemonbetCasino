@@ -5,6 +5,25 @@ import Header from "./Header";
 import Footer from "./Footer";
 import Sidebar from "./Sidebar";
 
+export const NAV_ITEMS1 = [
+  {
+    icon: {
+      active: "/assets/sidebar/home_c.png",
+      inactive: "/assets/sidebar/home_w.png"
+    },
+    label: "Home",
+    path: PATHS.home,
+  },
+  {
+    icon: {
+      active: "/assets/sidebar/slots_c.png",
+      inactive: "/assets/sidebar/slots_w.png"
+    },
+    label: "Casino",
+    path: PATHS.casino,
+  },
+];
+
 export const NAV_ITEMS = [
   {
     icon: {
@@ -48,7 +67,7 @@ export const NAV_ITEMS = [
   },
 ];
 
-export const Layout = ({ children, address }) => {
+export const Layout = ({ children, address, onlySlots }) => {
   const location = useLocation();
 
   return (
@@ -58,7 +77,7 @@ export const Layout = ({ children, address }) => {
       <div className="flex flex-1 relative">
         {/* DESKTOP SIDEBAR */}
         <div className="hidden md:block">
-          <Sidebar />
+          <Sidebar onlySlots={onlySlots} />
         </div>
 
         {/* CONTENT AREA */}
@@ -66,21 +85,21 @@ export const Layout = ({ children, address }) => {
           <main className="mx-auto py-4 pl-2 pr-2 md:pr-6 md:pl-12">
             {children}
           </main>
-          <Footer />
+          <Footer onlySlots={onlySlots} />
         </div>
       </div>
 
       {/* MOBILE BOTTOM MENU (HORIZONTAL SIDEBAR) */}
       <div className="md:hidden sticky bottom-0 z-[60] bg-[#1B1C25] border-t border-white/5 px-4 py-3 pb-8">
         <nav className="flex justify-between items-center max-w-md mx-auto">
-          {NAV_ITEMS.map((item, index) => {
+          {(onlySlots ? NAV_ITEMS1 : NAV_ITEMS).map((item, index) => {
             const isActive = location.pathname === item.path;
 
             return (
               <Link
                 to={item.path}
                 key={index}
-                className={`p-3 rounded-2xl border-2 flex items-center justify-center transition-all ${
+                className={`p-3 ${onlySlots? "mx-5": "mx-0"} rounded-2xl border-2 flex items-center justify-center transition-all ${
                   isActive
                     ? "border-[#7bff00] text-[#7bff00] shadow-[0_0_15px_rgba(123,255,0,0.2)]"
                     : "border-[#2a2d37] text-gray-500 hover:border-gray-600"

@@ -11,7 +11,7 @@ import GameCard from "../components/GameCard";
 import LoginModal from "../components/modal/LoginModal";
 import SearchGame from "../components/SearchGame";
 
-export const ProviderGamePage = ({ address }) => {
+export const ProviderGamePage = ({ address, onlySlots }) => {
   const { user } = useUser();
   const navigate = useNavigate();
   const { startGameSession } = useGames();
@@ -171,7 +171,7 @@ export const ProviderGamePage = ({ address }) => {
   );
 
   return (
-    <Layout address={address}>
+    <Layout address={address} onlySlots={onlySlots}>
       <main>
       <div className="bg-[#1B1C25] sm:mt-4 rounded-2xl border border-white/5">
           <SearchGame

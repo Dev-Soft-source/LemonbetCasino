@@ -4,11 +4,11 @@ import { useNavigate } from "react-router-dom";
 import { PATHS } from '../features/navigation/paths';
 import { ChevronLeft } from 'lucide-react';
 
-const SimplePage = ({ address }) => {
+const SimplePage = ({ address, onlySlots }) => {
     const navigate = useNavigate();
 
     return (
-        <Layout address={address}>
+        <Layout address={address} onlySlots={onlySlots}>
             <main>
                 <section className="mx-auto px-4 sm:px-6 lg:px-8 mt-6 mb-12">
                     <div className="flex items-center gap-3 mb-6">

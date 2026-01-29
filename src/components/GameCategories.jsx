@@ -10,15 +10,15 @@ const categories = [
     path: PATHS.sport,
   },
   {
-    title: "Live",
-    subtitle: "Casino",
-    image: "/assets/images/live.png",
-    path: PATHS.casino,
-  },
-  {
     title: "Casino",
     subtitle: "Games",
     image: "/assets/images/slot.png",
+    path: PATHS.casino,
+  },
+  {
+    title: "Live",
+    subtitle: "Casino",
+    image: "/assets/images/live.png",
     path: PATHS.liveCasino,
   },
   
@@ -30,7 +30,16 @@ const categories = [
   },
 ];
 
-const GameCategories = () => {
+const categories1 = [
+  {
+    title: "Casino",
+    subtitle: "Games",
+    image: "/assets/images/live.png",
+    path: PATHS.casino,
+  }
+];
+
+const GameCategories = ({ slotOnly }) => {
   const scrollRef = useRef(null);
   const isDown = useRef(false);
   const startX = useRef(0);
@@ -103,7 +112,7 @@ const GameCategories = () => {
         onMouseUp={handleMouseUp}
         onMouseMove={handleMouseMove}
         className="grid grid-rows-1 grid-flow-col auto-cols-[230px] gap-2 overflow-x-auto scrollbar-hide lg:grid-cols-4 lg:grid-flow-row lg:auto-cols-auto lg:overflow-x-visible h-42 sm:48 pb-4">
-        {categories.map((category, index) => (
+        {(slotOnly ? categories1 : categories).map((category, index) => (
           <div
             key={index}
             data-testid={`category-${category.title.toLowerCase()}`}

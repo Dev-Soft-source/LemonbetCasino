@@ -28,4 +28,5 @@ export const PATHS = {
     promotions: "/promotions",
     promotionDetail: "/promotion/:id",
     simplePage: "/simple-page",
+    bigbass: "/bigbass",
 };

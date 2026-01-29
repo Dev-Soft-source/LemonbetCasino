@@ -29,6 +29,7 @@ function App() {
   const [groupedLiveCasinoGames, setGroupedLiveCasinoGames] = useState([]);
   const [crashGamesCategories, setCrashGamesCategories] = useState([]);
   const [groupedCrashGames, setGroupedCrashGames] = useState([]);
+  const [onlySlots, setOnlySlots] = useState(true);
 
   const calledRef = useRef(false);
   const [address, setAddress] = useState({
@@ -49,6 +50,7 @@ function App() {
     if (result.status === 500 || result.status === 422) {
       setMessageCustomAlert(["error", result.message]);
     } else {
+      setOnlySlots(result.slots_only);
       setResultTopGames(result);
       const fetch_address = {
         support_whatsapp: result.support_whatsapp,
@@ -58,6 +60,26 @@ function App() {
       setAddress(fetch_address);
     }
   };
+
+  useEffect(() => {
+    if (!onlySlots) {
+      const getFetchData = async () => {
+        const casinoData = await getGamePageApi("home");
+        setGroupedCasinoGames(casinoData);
+
+        const liveCasino = await getGamePage("livecasino");
+        const liveCasinoData = await getGamePageApi("livecasino");
+        setLiveCasinoCategories(liveCasino.categories || []);
+        setGroupedLiveCasinoGames(liveCasinoData || []);
+
+        const crashGames = await getGamePage("arcade");
+        const crashGamesData = await getGamePageApi("arcade");
+        setCrashGamesCategories(crashGames.categories || []);
+        setGroupedCrashGames(crashGamesData || []);
+      };
+      getFetchData();
+    }
+  }, [onlySlots]);
 
   const callbackGetPage = (result) => {
     if (result.status === 500 || result.status === 422) {
@@ -72,21 +94,6 @@ function App() {
     calledRef.current = true;
     getCategories();
     getPage("home");
-    const getFetchData = async () => {
-      const casinoData = await getGamePageApi("home");
-      setGroupedCasinoGames(casinoData);
-
-      const liveCasino = await getGamePage("livecasino");
-      const liveCasinoData = await getGamePageApi("livecasino");
-      setLiveCasinoCategories(liveCasino.categories || []);
-      setGroupedLiveCasinoGames(liveCasinoData || []);
-
-      const crashGames = await getGamePage("arcade");
-      const crashGamesData = await getGamePageApi("arcade");
-      setCrashGamesCategories(crashGames.categories || []);
-      setGroupedCrashGames(crashGamesData || []);
-    };
-    getFetchData();
   }, []);
 
   const getGamePage = (page) =>
@@ -114,22 +121,23 @@ function App() {
   return (
     <div className="App">
       <Routes>
-        <Route path={PATHS.home} element={<HomePage categories={categories} address={address} resultTopGames={resultTopGames} />} />
+        <Route path={PATHS.home} element={<HomePage categories={categories} address={address} resultTopGames={resultTopGames} onlySlots={onlySlots} />} />
         <Route path={PATHS.sport} element={<SportPage address={address} /> }/>
-        <Route path={PATHS.casino} element={<CasinoPage categories={categories} games={groupedCasinoGames} address={address} />}/>
-        <Route path={PATHS.liveCasino} element={<LiveCasinoPage categories={liveCasinoCategories} games={groupedLiveCasinoGames} address={address} />}/>
-        <Route path={PATHS.crash} element={<CrashPage categories={crashGamesCategories} games={groupedCrashGames} address={address} />}/>
-        <Route path={PATHS.provider} element={<ProviderPage categories={categories} address={address} />}/>
-        <Route path={PATHS.games} element={<ProviderGamePage address={address} />}/>
-        <Route path={PATHS.promotions} element={<PromotionPage address={address} />}/>
-        <Route path={PATHS.promotionDetail} element={<PromotionDetailPage address={address} />}/>
-        <Route path={PATHS.launchGame} element={<GameLunchPage address={address} />}/>
-        <Route path={PATHS.search} element={<SearchPage address={address} />}/>
-        <Route path={PATHS.simplePage} element={<SimplePage address={address} />}/>
-        <Route path={PATHS.jokers} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="joker" address={address} />}/>
-        <Route path={PATHS.megaways} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="megaways" address={address} />}/>
-        <Route path={PATHS.ruletas} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="roulette" address={address} />}/>
-        <Route path={PATHS.hot} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="hot" address={address} />}/>
+        <Route path={PATHS.casino} element={<CasinoPage categories={categories} games={groupedCasinoGames} address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.liveCasino} element={<LiveCasinoPage categories={liveCasinoCategories} games={groupedLiveCasinoGames} address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.crash} element={<CrashPage categories={crashGamesCategories} games={groupedCrashGames} address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.provider} element={<ProviderPage categories={categories} address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.games} element={<ProviderGamePage address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.promotions} element={<PromotionPage address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.promotionDetail} element={<PromotionDetailPage address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.launchGame} element={<GameLunchPage address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.search} element={<SearchPage address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.simplePage} element={<SimplePage address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.jokers} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="joker" address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.megaways} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="megaways" address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.ruletas} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="roulette" address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.hot} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="hot" address={address} onlySlots={onlySlots} />}/>
+        <Route path={PATHS.bigbass} element={<SubPages categories={categories} games={groupedCasinoGames} pagename="bigbass" address={address} onlySlots={onlySlots} />}/>
         <Route
           path="/logout"
           element={

@@ -34,6 +34,10 @@ export const getMediaCDN = () => {
   return import.meta.env.VITE_APP_CDN_URL;
 };
 
+export const getServiceAPI = () => {
+  return import.meta.env.VITE_APP_SERVICE_URL;
+}
+
 export const getSiteLabel = () => {
   return import.meta.env.VITE_APP_SITE_LABEL || 'main';
 };

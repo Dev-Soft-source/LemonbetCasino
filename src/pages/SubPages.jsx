@@ -9,10 +9,11 @@ import { PATHS } from '../features/navigation/paths';
 import { GameDataContext } from '../components/GameDataContext';
 import { enqueueSnackbar } from 'notistack';
 import GameCard from '../components/GameCard';
+import SearchGame from '../components/SearchGame';
 import { ChevronLeft } from 'lucide-react';
 import LoginModal from '../components/modal/LoginModal';
 
-const SubPages = ({ categories, pagename }) => {
+const SubPages = ({ categories, pagename, address, onlySlots }) => {
     const { setLoading, loading } = useContext(GameDataContext);
     const { contextData } = useContext(AppContext);
     const { user } = useUser();
@@ -21,7 +22,13 @@ const SubPages = ({ categories, pagename }) => {
     const [games, setGames] = useState([]);
     const [selectedGame, setSelectedGame] = useState(null);
     const [isGameModalOpen, setIsGameModalOpen] = useState(false);
-    const changeName = {"joker": "Jokers", "hot": "Nuevos", "megaways": "Megaways", "roulette": "Ruletas"}
+
+    const [activeCategory, setActiveCategory] = useState('all');
+    const [selectedGameType, setSelectedGameType] = useState('all');
+    const [selectedProvider, setSelectedProvider] = useState('all');
+    const [searchQuery, setSearchQuery] = useState('');
+
+    const changeName = {"joker": "Jokers", "hot": "Nuevos", "megaways": "Megaways", "roulette": "Ruletas", "bigbass": "Big Bass Bonanza"};
 
     const getPage = () =>
         new Promise((resolve) => {
@@ -132,19 +139,31 @@ const SubPages = ({ categories, pagename }) => {
         );
 
     return (
-        <Layout>
+        <Layout address={address} onlySlots={onlySlots}>
         <main>
         <section className="mx-auto px-2 sm:px-4 mt-6">
             
-            <div className="flex items-center gap-3 mb-4">
+            {/* <div className="flex items-center gap-3 mb-4">
                 <button 
-                onClick={() => navigate(PATHS.home)} 
+                onClick={() => navigate(-1)} 
                 className="bg-[#7bff00] p-1.5 rounded-full text-black group-hover:scale-110 transition-transform">
                 <ChevronLeft size={18} strokeWidth={3} />
                 </button>
                 <h2 className="text-[24px] sm:text-[30px] font-bold -ml-2 sm:-ml-0">{changeName[pagename]}</h2>
                 {loading && <Spinner />}
-            </div>
+            </div> */}
+
+            <SearchGame
+                title={changeName[pagename]}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                selectedGameType={selectedGameType}
+                setSelectedGameType={setSelectedGameType}
+                selectedProvider={selectedProvider}
+                setSelectedProvider={setSelectedProvider}
+                setActiveCategory={setActiveCategory}
+                categories={categories}
+            />
 
             {loading && (
                 <div className="flex flex-col justify-center items-center h-full py-10">

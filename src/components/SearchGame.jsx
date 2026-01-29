@@ -37,6 +37,7 @@ const SearchGame = ({
     { id: 'Nuevos', name: 'Nuevos', icon: null, path: PATHS.hot },
     { id: 'Megaways', name: 'Megaways', icon: null, path: PATHS.megaways },
     { id: 'Ruletas', name: 'Ruletas', icon: null, path: PATHS.ruletas },
+    { id: 'BigBass', name: 'Big Bass Bonanza', icon: null, path: PATHS.bigbass },
   ];
 
   // Close dropdown when clicking outside

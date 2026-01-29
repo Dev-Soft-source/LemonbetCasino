@@ -12,10 +12,11 @@ import { GameSection } from '../components/GameSection';
 import { PATHS } from '../features/navigation/paths';
 
 
-export const HomePage = ({ categories, address, resultTopGames }) => {
+export const HomePage = ({ categories, address, resultTopGames, onlySlots }) => {
   const [ topCasino, setTopCasino ] = useState([]);
   const [ topLiveGames, setTopLiveGames ] = useState([]);
   const [ topCrash, setTopCrash ] = useState([]);
+  const [ topHot, setTopHot ] = useState([]);
   const {contextData} = useContext(AppContext);
   const [isLoading, setIsLoading] = useState(true);
   const [betsData, setBetsData] = useState([])
@@ -23,17 +24,21 @@ export const HomePage = ({ categories, address, resultTopGames }) => {
   const [topGames, setTopGames] = useState([]);
   const [topLiveCasino, setTopLiveCasino] = useState([]);
   const [topCrashGames, setTopCrashGames] = useState([]);
+  const [topHotGames, setTopHotGames] = useState([]);
   
   useEffect(() => {
-    if(resultTopGames) {
-      setTopGames(resultTopGames.top_slot);
-      setTopLiveCasino(resultTopGames.top_livecasino);
-      setTopCrashGames(resultTopGames.top_arcade);
+    if(onlySlots) {
+      setTopHot(resultTopGames?.top_hot);
+      setTopGames(resultTopGames?.top_slot);
+    }else{
+      setTopGames(resultTopGames?.top_slot);
+      setTopLiveCasino(resultTopGames?.top_livecasino);
+      setTopCrashGames(resultTopGames?.top_arcade);
     }
     handleMybet();
     localStorage.removeItem("redirectAfterLogin");
-  }, [resultTopGames]);
- 
+  }, [resultTopGames, onlySlots]);
+
   useEffect(() => {
     if (topGames && topGames.length > 0) {
       const games = topGames.map(game => {
@@ -107,20 +112,36 @@ export const HomePage = ({ categories, address, resultTopGames }) => {
   }, [topCrashGames]);
 
   useEffect(() => {
-    const hasAllData =
-      topGames && topGames.length > 0 &&
-      topLiveCasino && topLiveCasino.length > 0 &&
-      topCrashGames && topCrashGames.length > 0;
-  
-    if (hasAllData) {
+    const hotGames = (topHot || [])
+      .slice(0, 20)
+      .map(game => ({
+        id: game.id,
+        title: game.name,
+        players: game.plays,
+        image: game.image_local
+          ? contextData.cdnUrl + game.image_local
+          : game.image_url,
+      }));
+      setTopHotGames(hotGames);
+  }, [topHot]);
+
+  useEffect(() => {
+    const isLoading = onlySlots
+    ? !(topHotGames?.length > 0 && topGames?.length > 0)
+    : !(
+        topGames?.length > 0 &&
+        topLiveCasino?.length > 0 &&
+        topCrashGames?.length > 0
+      );
+    if (isLoading) {
       setIsLoading(false);
     }
-  }, [topGames, topLiveCasino, topCrashGames]);
+  }, [topGames]);
   return (
-    <Layout address={address}>
+    <Layout address={address} onlySlots={onlySlots}>
       <HeroBanner />
 
-      <GameCategories />
+      <GameCategories slotOnly={onlySlots} />
       {isLoading && (
         <div className="flex flex-col justify-center items-center h-full py-10">
           <img src="/assets/games-not-found.png" alt="Games not found" className="w-48 sm:w-64 h-48 sm:h-64" />
@@ -129,29 +150,41 @@ export const HomePage = ({ categories, address, resultTopGames }) => {
       )}
       <div className="bg-[#1B1C25] sm:pb-6 rounded-3xl">
         <ProvidersSection providers={categories} />
-        {topGames.length > 0 && (
+        {topGames?.length > 0 && (
             <GameSection
               title="Juegos Principales"
               games={topCasino}
               link={PATHS.casino}
             />
         )}
+        {!onlySlots && (
+          <>
+            {topLiveCasino.length > 0 && (
+              <GameSection
+                title="Casino en Vivo"
+                games={topLiveGames}
+                link={PATHS.liveCasino}
+              />
+            )}
 
-        {topLiveCasino.length > 0 && (
-          <GameSection
-            title="Casino en Vivo"
-            games={topLiveGames}
-            link={PATHS.liveCasino}
-          />
+            {topCrashGames.length > 0 && (
+              <GameSection
+                title="Juegos de Crash"
+                games={topCrash}
+                link={PATHS.crash}
+              />
+            )}
+          </>
         )}
 
-        {topCrashGames.length > 0 && (
-          <GameSection
-            title="Juegos de Crash"
-            games={topCrash}
-            link={PATHS.crash}
-          />
+        {topHotGames?.length > 0 && (
+            <GameSection
+              title="Juegos Más Calientes"
+              games={topHotGames}
+              link={PATHS.casino}
+            />
         )}
+        
         <BetsLogSection betsData={betsData} />
       </div>
     

@@ -12,7 +12,7 @@ import GameCard from '../components/GameCard';
 import { ChevronLeft } from 'lucide-react';
 import LoginModal from '../components/modal/LoginModal';
 
-const SearchPage = ({ address }) => {
+const SearchPage = ({ address, onlySlots }) => {
     const { setLoading, loading } = useContext(GameDataContext);
     const { contextData } = useContext(AppContext);
     const { user } = useUser();
@@ -168,7 +168,7 @@ const SearchPage = ({ address }) => {
     );
 
     return (
-        <Layout address={address}>
+        <Layout address={address} onlySlots={onlySlots}>
             <main>
                 <section className="mx-auto px-2 sm:px-4 mt-6">
                     <div className="flex items-center gap-3 mb-4">
